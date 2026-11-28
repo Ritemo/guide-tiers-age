@@ -158,6 +158,27 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-
 nav button{border:0;background:none;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 12.5px "Alegreya Sans";color:var(--mute);cursor:pointer}
 nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--rub);font-weight:700}
+.stepper.due{border-color:var(--rub);background:var(--badbg)}
+.bdg{display:flex;flex-wrap:wrap;gap:3px;margin-top:1px}
+.adv,.done,.auto{font:700 11px/1.5 "Alegreya Sans";font-style:normal;padding:0 5px;border-radius:5px;white-space:nowrap}
+.adv{background:var(--rub);color:var(--page)}
+.done{background:var(--goodbg);color:var(--good)}
+.auto{background:var(--bluebg);color:var(--blue)}
+.verdict.calm{border-color:var(--line);background:var(--bg)}
+.verdict.calm .k{color:var(--mute)}
+.ch{font:700 15px Cinzel,serif;color:var(--rub);margin:0 0 4px}
+.nx{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.nx:nth-of-type(1){border-top:0}
+.nx .n{font-weight:700;font-size:16px;line-height:1.2}
+.d{font:14px/1.3 "Alegreya Sans";color:var(--mute)}
+.en{font:12px "Alegreya Sans";color:var(--mute)}
+ul.al{margin:4px 0 2px;padding-left:18px;font:14.5px/1.35 "Alegreya Sans"}
+ul.al li{margin:3px 0}
+details.more summary{cursor:pointer;font:700 15px Alegreya,serif;list-style:none;display:flex;justify-content:space-between}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";color:var(--gold)}
+details.more[open] summary::after{content:"−"}
+details.more[open] summary{margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -505,12 +526,36 @@ function renderShields(){
   $("#shields").innerHTML=HEROES.map(h=>`<button class="sh ${h.id===S.hero?'on':''}" data-h="${h.id}" aria-label="${h.name}">${shield(h.bg,h.em)}<span>${h.name}</span></button>`).join("");
   $("#role").textContent=H().role;
 }
+/* Ordre conseillé des savoirs : [arbre, compétence, pourquoi] */
+const NEXT={
+ ber:[[1,0,"Renforce toute la ligne de front dès le début."],[0,3,"Première attaque multiple, à utiliser tout le temps."],[0,4,"Son attaque principale pour la suite du jeu."],[1,3,"Fait passer la bataille finale du Gouffre de Helm."],[1,2,"Contre les Berserkers et les Mûmakil qui étourdissent."],[0,7,"Pour les vagues d'Uruk-hai du Rohan."],[0,2,"Baisse l'armure des gros ennemis."],[1,6,"Immunité à la peur contre les Nazgûl."],[1,5,"Remplit plus vite le mode Parfait."],[0,8,"5 coups, idéale avec Double Attaque."]],
+ idr:[[0,1,"Touche toujours, tue les archers d'un coup."],[0,0,"Premier soin."],[1,0,"Elle est la plus fragile du groupe."],[0,2,"À lancer sur ton meilleur frappeur."],[0,4,"Annule peur, paralysie et poison."],[0,6,"Gros soin pour les boss."],[0,5,"Résurrection."],[0,7,"Résurrection automatique, vitale contre Sauron."],[1,2,"Deux actions d'Esprit en plus."]],
+ ele:[[1,0,"Révèle les points faibles de chaque boss."],[0,3,"Sa meilleure arme contre ouargues et bêtes."],[1,1,"Presque tout le bestiaire s'endort."],[0,2,"Il se soigne seul."],[1,6,"Bloque la mêlée des trolls d'assaut."],[0,5,"Ralentit les ennemis dangereux."],[0,8,"Pour achever."],[0,1,"Touche à coup sûr, utile contre Sauron."]],
+ had:[[1,5,"À combiner avec la provocation de Berethor."],[0,2,"Fait perdre des tours aux boss."],[1,6,"Contre les chefs gobelins de la Moria."],[0,3,"2 coups et étourdit."],[0,5,"Ouvre les ennemis en armure."],[0,6,"2 coups puissants."],[0,8,"Toujours critique."],[0,9,"4 coups pour les boss."]],
+ mor:[[0,1,"Dégâts sur la durée, sans contre-attaque."],[1,0,"Vole les meilleures armes aux boss."],[0,2,"Poison qui s'aggrave."],[0,5,"Contre les chevaucheurs de Sharku."],[1,5,"Pour durer malgré sa fragilité."],[1,2,"Prive les boss de PA."],[0,6,"4 coups."],[0,7,"6 coups."]],
+ eao:[[0,0,"Ignore l'armure, à répéter."],[1,0,"Recharge les PV des autres."],[1,1,"Contre les Miroirs du Mordor et les Boucliers noirs."],[0,3,"3 coups."],[1,4,"Gros dégâts, doublés avec Frénésie."],[1,3,"Recharge les PA des autres."],[1,5,"Empêche le Roi-Sorcier de se soigner au Pelennor."],[0,4,"5 coups pour les boss."]]
+};
+/* Savoirs clés pour la compagnie : [perso, arbre, compétence, pourquoi] */
+const TEAMKEY=[
+ ["ber",1,3,"sans lui, la bataille finale du Gouffre de Helm est très dure"],
+ ["idr",0,4,"peur et paralysies (Sharku, Roi-Sorcier) coûtent cher sans elle"],
+ ["idr",0,7,"indispensable contre Sauron"],
+ ["ber",1,2,"les Berserkers et les Mûmakil étourdissent"],
+ ["had",1,6,"les chefs gobelins de la Moria frappent par le Feu"],
+ ["mor",1,0,"les boss portent les meilleures armes du jeu"],
+ ["eao",1,5,"le Roi-Sorcier se soigne au Pelennor"]
+];
+const skillOf=(h,t,i)=>h.trees[t][1][i];
+const known=(id,t,i)=>!!S.done[id+t+"-"+i];
+if(typeof S.ppl!=="number") S.ppl=2;
+
 function heroData(h){
   if(!S.stats[h.id]) S.stats[h.id]={lvl:1,pts:2,v:[10,10,10,10,10]};
+  const d=S.stats[h.id]; if(!d.placed) d.placed=[0,0,0,0,0];
   const b=Object.keys(h.builds); if(!S.build[h.id]||!h.builds[S.build[h.id]]) S.build[h.id]=b[0];
-  return S.stats[h.id];
+  return d;
 }
-/* Recommandation : on place chaque point sur la stat la plus en retard par rapport à la part visée */
+/* Recommandation : chaque point va à la stat la plus en retard par rapport à la part visée */
 function recommend(v,w,n){
   const cur=v.slice(), add=[0,0,0,0,0], W=w.reduce((a,b)=>a+b,0);
   for(let k=0;k<n;k++){
@@ -524,36 +569,80 @@ function recommend(v,w,n){
 function renderStats(){
   const h=H(), d=heroData(h), w=h.builds[S.build[h.id]], W=w.reduce((a,b)=>a+b,0);
   const T=d.v.reduce((a,b)=>a+b,0)||1, n=Math.max(0,Math.min(200,d.pts|0));
-  const add=recommend(d.v,w,n);
+  const add=recommend(d.v,w,n||S.ppl);
   const maxShare=Math.max(...w.map(x=>x/W),...d.v.map(x=>x/T))*1.15;
   const parts=add.map((a,i)=>a?`+${a} ${STATS[i]}`:null).filter(Boolean);
-  const main=add.indexOf(Math.max(...add));
   const builds=Object.keys(h.builds);
+  const posed=d.placed.reduce((a,b)=>a+b,0);
   $("#p-stats").innerHTML=`<div class="card">
     ${builds.length>1?`<div class="builds">${builds.map(b=>`<button class="chip ${b===S.build[h.id]?'on':''}" data-b="${b}">Voie ${b}</button>`).join("")}</div>`:""}
     <div class="row2">
-      <div class="field"><label for="lvl">Niveau actuel</label><div class="stepper"><button data-s="lvl" data-d="-1" aria-label="Moins">−</button><input id="lvl" inputmode="numeric" data-f="lvl" value="${d.lvl}"><button data-s="lvl" data-d="1" aria-label="Plus">+</button></div></div>
-      <div class="field"><label for="pts">Points à placer</label><div class="stepper"><button data-s="pts" data-d="-1" aria-label="Moins">−</button><input id="pts" inputmode="numeric" data-f="pts" value="${d.pts}"><button data-s="pts" data-d="1" aria-label="Plus">+</button></div></div>
+      <div class="field"><label for="lvl">Niveau <span class="tr">(+ donne ${S.ppl} pts)</span></label><div class="stepper"><button data-s="lvl" data-d="-1" aria-label="Niveau moins">−</button><input id="lvl" inputmode="numeric" data-f="lvl" value="${d.lvl}"><button data-s="lvl" data-d="1" aria-label="Niveau plus">+</button></div></div>
+      <div class="field"><label for="pts">Points à placer</label><div class="stepper ${n?'due':''}"><button data-s="pts" data-d="-1" aria-label="Moins">−</button><input id="pts" inputmode="numeric" data-f="pts" value="${d.pts}"><button data-s="pts" data-d="1" aria-label="Plus">+</button></div></div>
     </div>
     <div style="margin-top:4px">${STATS.map((s,i)=>`
-      <div class="st ${add[i]&&i===main?'hl':''}">
-        <div class="lb">${s}<small>${WHY[i]}</small></div>
+      <div class="st ${n&&add[i]?'hl':''}">
+        <div class="lb">${s}${(()=>{const bd=(n&&add[i]?`<em class="adv">conseil +${add[i]}</em>`:'')+(d.auto&&d.auto[i]?`<em class="auto">jeu +${d.auto[i]}</em>`:'')+(d.placed[i]?`<em class="done">posé +${d.placed[i]}</em>`:'');return bd?`<span class="bdg">${bd}</span>`:`<small>${WHY[i]}</small>`})()}</div>
         <div class="bar"><i style="width:${(d.v[i]/T/maxShare*100).toFixed(1)}%"></i><b style="left:${(w[i]/W/maxShare*100).toFixed(1)}%"></b></div>
         <div class="stepper"><button data-s="v${i}" data-d="-1" aria-label="Moins ${s}">−</button><input inputmode="numeric" data-f="v${i}" aria-label="${s}" value="${d.v[i]}"><button data-s="v${i}" data-d="1" aria-label="Plus ${s}">+</button></div>
       </div>`).join("")}
     </div>
-    <div class="legendline"><b></b>trait rouge : la part visée pour la voie ${esc(S.build[h.id])}</div>
-    <div class="verdict" aria-live="polite">
-      ${n?`<div class="k">Au prochain niveau, place :</div><div class="big">${parts.join(" · ")}</div>
-      <p>${STATS[main]} est la plus en retard (${Math.round(d.v[main]/T*100)} % de ses stats, objectif ${Math.round(w[main]/W*100)} %).</p>`
-      :`<div class="big">Aucun point à placer</div><p>Indique combien de points le jeu te donne.</p>`}
+    <div class="legendline"><b></b>part visée, voie ${esc(S.build[h.id])}</div>
+    <div class="verdict ${n?'':'calm'}" aria-live="polite">
+      ${n?`<div class="k">${pts(n)} à placer. Conseil :</div><div class="big">${parts.join(" · ")}</div>
+        <p>${d.auto&&d.auto.some(x=>x)?'Le jeu a déjà monté des stats (≈ estimation) : si une valeur diffère, tape la vraie dans la case. ':''}Touche + pour poser un point, le compteur baisse tout seul.</p>`
+       :`<div class="k">${posed?`Niveau ${d.lvl} : tout est placé.`:`Rien à placer.`} Au prochain niveau :</div><div class="big">${parts.join(" · ")}</div>
+        <p>Monte le niveau avec + : la hausse naturelle (≈) et les ${S.ppl} points arrivent tout seuls. Taper une valeur dans une case la corrige sans toucher aux points.</p>`}
     </div>
-    ${n?`<button class="btn main" id="apply">J'ai placé ces ${pts(n)} · niveau ${d.lvl+1}</button>`:""}
+    ${n?`<button class="btn main" id="apply">Placer comme conseillé</button>`:`<button class="btn main" id="lvlup">Passer au niveau ${Math.min(99,d.lvl+1)} · +${S.ppl} points</button>`}
   </div>`;
 }
+/* Hausse naturelle par niveau (stats du niveau 1 au niveau 99, hors points placés).
+   Berethor, Idrial, Hadhod : d'après les fiches du wiki du jeu. Autres : estimation moyenne. */
+const GROW={ber:[.88,.93,.71,.67,.65],idr:[.51,.87,.45,.87,.88],had:[.69,.44,1.14,.4,.62]};
+const GROW_DEF=[.7,.7,.7,.7,.7];
+function levelUp(d){
+  if(d.lvl>=99) return;
+  const g=GROW[S.hero]||GROW_DEF; if(!d.acc) d.acc=[.5,.5,.5,.5,.5];
+  d.auto=[0,0,0,0,0];
+  for(let i=0;i<5;i++){ d.acc[i]+=g[i]; const inc=Math.floor(d.acc[i]+1e-9); d.acc[i]-=inc; d.v[i]+=inc; d.auto[i]=inc; }
+  d.lvl++; d.pts+=S.ppl; d.placed=[0,0,0,0,0]; d.touched=1;
+}
+function levelDown(d){
+  if(d.lvl<=1) return;
+  if(d.auto) d.v=d.v.map((x,i)=>Math.max(0,x-d.auto[i]-d.placed[i]));
+  d.auto=[0,0,0,0,0]; d.placed=[0,0,0,0,0];
+  d.lvl--; d.pts=Math.max(0,d.pts-S.ppl);
+}
 function renderOrdre(){
-  const h=H();
-  $("#p-ordre").innerHTML=`<div class="card"><p class="lore">${h.lore}</p><ol class="prio">${h.prio.map(p=>`<li><span>${p}</span></li>`).join("")}</ol><div class="note">${h.tip}</div></div>`;
+  const h=H(), d=heroData(h);
+  const todo=NEXT[h.id].filter(x=>!known(h.id,x[0],x[1])).slice(0,3);
+  /* Compagnie : seulement les persos dont les stats ont été saisies */
+  const team=HEROES.filter(x=>S.stats[x.id]&&S.stats[x.id].touched);
+  const alerts=[];
+  if(team.length){
+    const maxL=Math.max(...team.map(x=>S.stats[x.id].lvl));
+    team.forEach(x=>{const s=S.stats[x.id];
+      if(s.pts>0) alerts.push(`<b>${x.name}</b> a ${pts(s.pts)} non placés.`);
+      if(maxL-s.lvl>=5) alerts.push(`<b>${x.name}</b> a ${maxL-s.lvl} niveaux de retard : prends-le comme chef et fais-le combattre, un compagnon qui ne se bat pas gagne moitié moins d'XP.`.replace("prends-le","prends-"+(x.id==="idr"||x.id==="mor"?"la":"le")).replace("fais-le","fais-"+(x.id==="idr"||x.id==="mor"?"la":"le")));
+    });
+    TEAMKEY.forEach(k=>{const x=HEROES.find(y=>y.id===k[0]);
+      if(team.includes(x)&&!known(k[0],k[1],k[2])) alerts.push(`Personne n'a <b>${skillOf(x,k[1],k[2])[0]}</b> (${x.name}) : ${k[3]}.`);
+    });
+  }
+  $("#p-ordre").innerHTML=`<div class="card">
+    <h3 class="ch">À apprendre ensuite · ${h.name}, niv. ${d.lvl}</h3>
+    ${todo.length?todo.map(x=>{const s=skillOf(h,x[0],x[1]);return `<div class="nx"><div><div class="n">${s[0]}${s[4]?'':'<span class="tr"> ≈</span>'}</div><div class="d">${x[2]} <span class="en">· ${h.trees[x[0]][0]}</span></div></div><button class="chip" data-learn="${x[0]}-${x[1]}">Appris</button></div>`}).join("")
+      :`<p class="d" style="margin:4px 0">Toutes les compétences prioritaires sont apprises. Complète les autres dans Savoirs.</p>`}
+  </div>
+  <div class="card">
+    <h3 class="ch">Ta compagnie</h3>
+    ${alerts.length?`<ul class="al">${alerts.slice(0,5).map(a=>`<li>${a}</li>`).join("")}</ul>`
+      :`<p class="d" style="margin:4px 0">${team.length?"Rien à signaler, la Compagnie est prête.":"Saisis les stats de tes compagnons dans l'onglet Stats : je comparerai leurs niveaux et leurs savoirs."}</p>`}
+  </div>
+  <details class="card more"><summary>Ordre complet et conseils de ${h.name}</summary>
+    <p class="lore">${h.lore}</p><ol class="prio">${h.prio.map(p=>`<li><span>${p}</span></li>`).join("")}</ol><div class="note">${h.tip}</div>
+  </details>`;
 }
 let curTree=0;
 function renderSavoirs(){
@@ -569,23 +658,32 @@ function renderSavoirs(){
 function renderTeam(){renderShields();renderStats();renderOrdre();renderSavoirs();}
 
 $("#shields").addEventListener("click",e=>{const b=e.target.closest(".sh");if(!b)return;S.hero=b.dataset.h;curTree=0;save();renderTeam();});
-$("#seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.pane=b.dataset.p;save();showPane();});
+$("#seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.pane=b.dataset.p;save();if(S.pane==="ordre")renderOrdre();showPane();});
 function showPane(){document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x.dataset.p===S.pane));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+S.pane));}
-function setField(f,val){
-  const d=S.stats[S.hero]; val=Math.max(f==="lvl"?1:0,Math.min(f==="lvl"?99:999,val|0));
-  if(f==="lvl")d.lvl=val; else if(f==="pts")d.pts=val; else d.v[+f.slice(1)]=val;
-  save();
-}
+const clampV=(f,v)=>Math.max(f==="lvl"?1:0,Math.min(f==="lvl"?99:999,v|0));
 $("#p-stats").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b)return;
-  if(b.dataset.b){S.build[S.hero]=b.dataset.b;save();renderStats();return;}
-  if(b.id==="apply"){const d=S.stats[S.hero],h=H();const add=recommend(d.v,h.builds[S.build[h.id]],d.pts);d.v=d.v.map((x,i)=>x+add[i]);d.lvl=Math.min(99,d.lvl+1);save();renderStats();return;}
-  if(b.dataset.s){const d=S.stats[S.hero],f=b.dataset.s;const cur=f==="lvl"?d.lvl:f==="pts"?d.pts:d.v[+f.slice(1)];setField(f,cur+(+b.dataset.d));renderStats();}
+  const h=H(), d=heroData(h);
+  if(b.dataset.b){S.build[h.id]=b.dataset.b;}
+  else if(b.id==="apply"){const add=recommend(d.v,h.builds[S.build[h.id]],d.pts);d.v=d.v.map((x,i)=>x+add[i]);d.placed=d.placed.map((x,i)=>x+add[i]);d.pts=0;d.touched=1;}
+  else if(b.id==="lvlup"){levelUp(d);}
+  else if(b.dataset.s){
+    const f=b.dataset.s, s=+b.dataset.d; d.touched=1;
+    if(f==="lvl"){ if(s>0) levelUp(d); else levelDown(d); }
+    else if(f==="pts"){ d.pts=clampV(f,d.pts+s); }
+    else { const i=+f.slice(1);
+      if(s>0){ d.v[i]=clampV(f,d.v[i]+1); if(d.pts>0){d.pts--; d.placed[i]++;} }
+      else if(d.v[i]>0){ d.v[i]--; if(d.placed[i]>0){d.placed[i]--; d.pts++;} }
+    }
+  } else return;
+  save(); renderStats();
 });
-$("#p-stats").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;setField(f,parseInt(e.target.value,10)||0);renderStats();});
+$("#p-stats").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;const d=heroData(H()),v=clampV(f,parseInt(e.target.value,10)||0);d.touched=1;
+  if(f==="lvl")d.lvl=v; else if(f==="pts")d.pts=v; else d.v[+f.slice(1)]=v; save(); renderStats();});
 $("#p-stats").addEventListener("focusin",e=>{if(e.target.dataset.f)e.target.select();});
+$("#p-ordre").addEventListener("click",e=>{const b=e.target.closest("[data-learn]");if(!b)return;S.done[S.hero+b.dataset.learn]=1;save();renderOrdre();renderSavoirs();});
 $("#p-savoirs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;curTree=+b.dataset.t;renderSavoirs();});
-$("#p-savoirs").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)S.done[k]=1;else delete S.done[k];save();renderSavoirs();});
+$("#p-savoirs").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)S.done[k]=1;else delete S.done[k];save();renderSavoirs();renderOrdre();});
 
 /* ================= Ennemis ================= */
 let fBoss=false;
@@ -626,8 +724,10 @@ $("#gsel").addEventListener("change",renderGear);
 $("#tips").innerHTML=TIPS.map(t=>`<details class="tipd"><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join("");
 $("#legend").innerHTML=`<p style="margin:0 0 6px"><span class="tag t-top" style="margin:0">clé</span> à prendre en priorité · <span class="tag t-boss">boss</span> taillé pour les boss · <span class="tag t-skip">à éviter</span></p>
 <p style="margin:0 0 6px">Les noms marqués <b>≈</b> sont traduits de la version anglaise : le nom exact peut différer dans ton jeu. Le nom anglais est indiqué en petit.</p>
+<p style="margin:0 0 8px">Points gagnés à chaque niveau : <select class="sel" id="ppl" style="min-height:38px;width:auto">${[1,2,3,4,5].map(n=>`<option ${n===S.ppl?"selected":""}>${n}</option>`).join("")}</select></p>
 <p style="margin:0 0 8px;color:var(--mute)">Stats et savoirs cochés restent sur cet appareil.</p>
 <button class="chip" id="reset">Tout effacer</button>`;
+$("#legend").addEventListener("change",e=>{if(e.target.id==="ppl"){S.ppl=+e.target.value;save();renderStats();}});
 $("#legend").addEventListener("click",e=>{if(e.target.id==="reset"){S.done={};S.stats={};save();renderTeam();e.target.textContent="Effacé";}});
 
 /* ================= Navigation ================= */
