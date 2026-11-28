@@ -321,7 +321,7 @@ const HEROES=[
 {id:"ele",name:"Elegost",bg:"#33404f",em:"star",role:"Rôdeur Dúnedain · arc · contrôle du champ de bataille",
  lore:"Il cherche son compagnon nain et un bien volé par un orque. Précis mais fragile.",
  builds:{"Arc":[2,2,1.5,2,3.5]},
- prio:["<b>Examiner</b> (commande de combat) : révèle les points faibles de chaque nouveau boss.","<b>Fléau de créature</b> : sa meilleure arme contre ouargues, Guetteur et bêtes.","<b>Flèches sommeil</b> : presque tout le bestiaire y est sensible.","<b>Tir paralysant</b> pour bloquer la mêlée, indispensable contre les trolls d'assaut.","<b>Rafale de flèches</b> sur deux cibles, <b>Tir visé</b> qui touche à coup sûr contre Sauron.","<b>Perce volonté</b> puis <b>Perce Esprit</b> : baissent la défense d'Esprit, les sorts d'Idrial frappent plus fort."],
+ prio:["<b>Examiner</b> (acquise dès le départ) : à utiliser sur chaque nouveau boss pour voir ses points faibles.","<b>Fléau de créature</b> : sa meilleure arme contre ouargues, Guetteur et bêtes.","<b>Flèches sommeil</b> : presque tout le bestiaire y est sensible.","<b>Tir paralysant</b> pour bloquer la mêlée, indispensable contre les trolls d'assaut.","<b>Rafale de flèches</b> sur deux cibles, <b>Tir visé</b> qui touche à coup sûr contre Sauron.","<b>Perce volonté</b> puis <b>Perce Esprit</b> : baissent la défense d'Esprit, les sorts d'Idrial frappent plus fort."],
  tip:"Tempête du nord, en fin d'arbre Rôdeur, foudroie tous les ennemis d'un coup.",
  trees:[["Art de l'Arc",[
   ["Fléau de créature","Creature Bane","Bonus contre les bêtes","top",1],
@@ -333,6 +333,7 @@ const HEROES=[
   ["Tir immobilisant","Pinning Shot","Empêche les contre-attaques","",1],
   ["Tir précis","True Shot","Gros coup","",1]]],
   ["Art de Rôdeur",[
+  ["Examiner","Examine","Compétence de départ : montre PV et points faibles","top",1],
   ["Tir visé","Aimed Shot","Touche toujours","top",1],
   ["Perce Force","","Baisse la Force d'un ennemi","",1],
   ["Perce volonté","Pierce Will","Baisse la Défense d'Esprit d'un ennemi","",1],
@@ -582,6 +583,7 @@ if(S.ver!==3){
   S.done=nd; S.ver=3;
   try{localStorage.setItem("ta2",JSON.stringify(S));}catch(e){}
 }
+if(S.ver===3){ S.done[kOf("ele","Examiner")]=1; S.ver=4; try{localStorage.setItem("ta2",JSON.stringify(S));}catch(e){} }
 if(typeof S.ppl!=="number") S.ppl=2;
 
 function heroData(h){
