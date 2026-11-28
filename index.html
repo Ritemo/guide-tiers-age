@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guide du Tiers Âge</title>
+<meta name="theme-color" content="#16120d">
+<meta name="description" content="Guide du jeu Le Seigneur des Anneaux : Le Tiers Âge, suivi des stats et conseils">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya:wght@400;500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE : carnet de route d'un compagnon, ton de chroniqueur.
+   IDEA : le Livre Rouge de la Marche de l'Ouest, pages de vélin, rubriques à l'encre rouge.
+   PICTURE : six écus héraldiques (Gondor, Lórien, Dúnedain, Nains, Penmark, Riddermark).
+   COLOUR and TYPE : vélin, encre brune, rouge rubrique, or ; la nuit, cuir sombre et encre dorée. Cinzel + Alegreya.
+   LAYOUT : un écran par tâche, sous-onglets plutôt que défilement, barre du bas au pouce. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#efe4c8,#16120d);
+  --page:light-dark(#f7efda,#211a12);
+  --ink:light-dark(#2b1f12,#efe3c4);
+  --mute:light-dark(#6e5a40,#b3a07c);
+  --line:light-dark(#d6c39b,#3d3121);
+  --rub:light-dark(#8e2a1c,#e0846c);
+  --gold:light-dark(#9a7424,#d9b25c);
+  --goldbg:light-dark(#e9d6a3,#3a2d16);
+  --good:light-dark(#3f6b2a,#9ccc7c);
+  --goodbg:light-dark(#dfe8c8,#24311b);
+  --badbg:light-dark(#f1d2c6,#3a1f18);
+  --blue:light-dark(#2d5b7d,#8dbbe0);
+  --bluebg:light-dark(#d5e2ea,#1b2a36);
+  --ease:cubic-bezier(0.23,1,0.32,1);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);background-image:radial-gradient(120% 60% at 50% 0%,var(--page),transparent 70%);color:var(--ink);font:16px/1.45 Alegreya,Georgia,serif;overflow-x:clip;min-height:100dvh;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 4px}
+header svg{flex:none;width:24px;height:24px}
+h1{font:700 18px/1.1 Cinzel,serif;margin:0;letter-spacing:.01em;color:var(--rub)}
+.sub{font:13px/1.2 "Alegreya Sans",sans-serif;color:var(--mute)}
+main{max-width:640px;margin:0 auto;padding:0 12px}
+.view{display:none}.view.on{display:block;animation:in 180ms var(--ease)}
+@keyframes in{from{opacity:0}to{opacity:1}}
+h2{font:700 16px Cinzel,serif;color:var(--rub);margin:10px 2px 8px}
+.ui{font-family:"Alegreya Sans",sans-serif}
+.card{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+/* Écus */
+.shields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:2px 0 4px}
+.sh{background:none;border:0;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;border-radius:10px;min-height:58px;transition:transform 160ms var(--ease)}
+.sh:active{transform:scale(.95)}
+.sh svg{width:34px;height:40px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));opacity:.55;transition:opacity 160ms ease}
+.sh span{font:500 12px "Alegreya Sans",sans-serif;color:var(--mute)}
+.sh.on svg{opacity:1}.sh.on span{color:var(--ink);font-weight:700}
+.role{font:13.5px/1.25 "Alegreya Sans",sans-serif;color:var(--mute);text-align:center;margin:0 4px 6px}
+/* Segments */
+.seg{display:flex;background:var(--goldbg);border-radius:11px;padding:3px;gap:3px;margin:0 0 6px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:38px;font:500 15px "Alegreya Sans",sans-serif;color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--page);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.pane{display:none}.pane.on{display:block}
+/* Stats */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field label{display:block;font:500 13px "Alegreya Sans",sans-serif;color:var(--mute);margin-bottom:3px}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.stepper button{border:0;background:none;width:40px;height:42px;font:700 20px "Alegreya Sans";color:var(--gold);cursor:pointer;flex:none}
+.stepper button:active{background:var(--goldbg)}
+.stepper input{width:100%;border:0;background:none;text-align:center;font:700 17px "Alegreya Sans";font-variant-numeric:tabular-nums;height:42px;outline:none;-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button{display:none}
+.stepper:focus-within{border-color:var(--gold)}
+.st{display:grid;grid-template-columns:104px minmax(0,1fr) 124px;align-items:center;gap:8px;padding:3px 0}
+.st .lb{font:500 15px "Alegreya Sans",sans-serif}
+.st .lb small{display:block;font-size:12px;line-height:1.1;color:var(--mute);font-weight:400;white-space:nowrap}
+.bar{position:relative;height:10px;border-radius:6px;background:var(--goldbg)}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--gold);transition:width 220ms var(--ease)}
+.bar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--rub);border-radius:2px}
+.st.hl .lb{color:var(--rub);font-weight:700}
+.st.hl .bar i{background:var(--rub)}
+.verdict{border:1.5px solid var(--rub);background:var(--badbg);border-radius:12px;padding:8px 12px;margin-top:6px}
+.verdict .k{font:500 12px "Alegreya Sans";color:var(--rub);text-transform:none}
+.verdict .big{font:700 18px/1.2 Cinzel,serif;margin:1px 0}
+.verdict p{margin:2px 0;font:14px/1.35 "Alegreya Sans",sans-serif;color:var(--ink)}
+.btn{border:0;border-radius:10px;min-height:44px;padding:0 14px;font:700 15px "Alegreya Sans";cursor:pointer;transition:transform 160ms var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--rub);color:var(--page);width:100%;margin-top:6px}
+.builds{display:flex;gap:6px;margin-bottom:8px}
+.chip{flex:none;border:1px solid var(--line);background:var(--page);border-radius:999px;padding:0 13px;min-height:38px;font:500 14px "Alegreya Sans";cursor:pointer;transition:transform 160ms var(--ease)}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.legendline{font:12.5px "Alegreya Sans";color:var(--mute);display:flex;align-items:center;gap:6px;margin-top:4px}
+.legendline b{display:inline-block;width:2px;height:12px;background:var(--rub)}
+/* Ordre */
+ol.prio{list-style:none;margin:0;padding:0;counter-reset:p}
+ol.prio li{counter-increment:p;display:grid;grid-template-columns:26px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.35}
+ol.prio li:first-child{border-top:0}
+ol.prio li::before{content:counter(p);font:700 15px Cinzel,serif;color:var(--rub);text-align:center;padding-top:1px}
+.lore{font-style:italic;color:var(--mute);font-size:15px;margin:0 0 6px}
+.note{font:13.5px/1.35 "Alegreya Sans",sans-serif;color:var(--mute);border-left:3px solid var(--gold);padding-left:9px;margin:8px 0 2px}
+/* Savoirs */
+.sk{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}
+.sk:first-child{border-top:0}
+.sk input{appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--gold);border-radius:7px;display:grid;place-items:center;cursor:pointer;background:var(--bg)}
+.sk input:checked{background:var(--good);border-color:var(--good)}
+.sk input:checked::after{content:"✓";color:var(--page);font:700 15px "Alegreya Sans"}
+.sk .n{font-weight:700;font-size:16px;line-height:1.2}
+.sk .en{font:12px "Alegreya Sans";color:var(--mute)}
+.sk .d{font:14px/1.3 "Alegreya Sans";color:var(--mute)}
+.tag{display:inline-block;font:700 11px "Alegreya Sans";padding:1px 6px;border-radius:5px;margin-left:5px;vertical-align:2px}
+.t-top{background:var(--goldbg);color:var(--gold)}
+.t-boss{background:var(--badbg);color:var(--rub)}
+.t-skip{background:var(--line);color:var(--mute)}
+.tr{font:12px "Alegreya Sans";color:var(--mute)}
+.progress{display:flex;align-items:center;gap:8px;font:13px "Alegreya Sans";color:var(--mute);font-variant-numeric:tabular-nums}
+.progress .bar{flex:1;height:6px}
+/* Ennemis */
+.search{width:100%;border:1px solid var(--line);background:var(--page);border-radius:11px;min-height:44px;padding:0 12px;font:16px "Alegreya Sans";outline:none}
+.search:focus{border-color:var(--gold)}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-bottom:6px}
+select.sel{border:1px solid var(--line);background:var(--page);border-radius:11px;min-height:44px;padding:0 10px;font:15px "Alegreya Sans";max-width:150px}
+.foe{border-top:1px solid var(--line)}
+.foe:first-child{border-top:0}
+.foe summary{list-style:none;cursor:pointer;padding:8px 0;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+.foe summary::-webkit-details-marker{display:none}
+.foe .n{font-weight:700;font-size:16px;line-height:1.2}
+.foe .c{font:12.5px "Alegreya Sans";color:var(--mute);text-align:right;white-space:nowrap}
+.pills{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
+.pill{font:500 12.5px "Alegreya Sans";padding:1px 7px;border-radius:6px}
+.weak{background:var(--goodbg);color:var(--good)}
+.strong{background:var(--badbg);color:var(--rub)}
+.immu{background:var(--bluebg);color:var(--blue)}
+.foe .tip{font:15px/1.4 Alegreya,serif;margin:0 0 10px}
+.foe[open] summary .n{color:var(--rub)}
+.empty{text-align:center;color:var(--mute);padding:24px 0;font-family:"Alegreya Sans"}
+/* Barda */
+.gear{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.gear:first-child{border-top:0}
+.gear .who{font:700 12.5px "Alegreya Sans";color:var(--gold);padding-top:2px}
+.gear .it{font-size:15.5px;line-height:1.25}
+.gear .how{font:13px "Alegreya Sans";color:var(--mute)}
+.stone{display:grid;grid-template-columns:1fr;gap:1px;padding:7px 0;border-top:1px solid var(--line)}
+.stone:first-child{border-top:0}
+.stone b{font-size:15.5px}
+.stone span{font:13.5px "Alegreya Sans";color:var(--mute)}
+/* Astuces */
+.tipd{border-top:1px solid var(--line)}
+.tipd:first-child{border-top:0}
+.tipd summary{list-style:none;cursor:pointer;padding:10px 0;font:700 16px Alegreya,serif;display:flex;justify-content:space-between;gap:8px}
+.tipd summary::-webkit-details-marker{display:none}
+.tipd summary::after{content:"+";color:var(--gold);font-family:"Alegreya Sans"}
+.tipd[open] summary::after{content:"−"}
+.tipd p{margin:0 0 10px;font-size:15px}
+/* Nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(4,1fr);background:var(--page);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:none;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 12.5px "Alegreya Sans";color:var(--mute);cursor:pointer}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--rub);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="var(--gold)" stroke-width="3.5"/><circle cx="15" cy="15" r="11" fill="none" stroke="var(--rub)" stroke-width=".8" stroke-dasharray="1.5 2.2"/></svg>
+  <h1>Guide du Tiers Âge</h1>
+</header>
+
+<main>
+  <section class="view on" id="v-team">
+    <div class="shields" id="shields"></div>
+    <div class="role" id="role"></div>
+    <div class="seg" id="seg">
+      <button class="on" data-p="stats">Stats</button>
+      <button data-p="ordre">Conseils</button>
+      <button data-p="savoirs">Savoirs</button>
+    </div>
+    <div class="pane on" id="p-stats"></div>
+    <div class="pane" id="p-ordre"></div>
+    <div class="pane" id="p-savoirs"></div>
+  </section>
+
+  <section class="view" id="v-foes">
+    <h2>Bestiaire et boss</h2>
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="Nom, élément : feu, eau..." autocomplete="off">
+      <select class="sel" id="chap" aria-label="Chapitre"></select>
+    </div>
+    <div class="chips" id="foeChips"></div>
+    <div class="card" id="foes" style="padding-top:2px;padding-bottom:2px"></div>
+  </section>
+
+  <section class="view" id="v-gear">
+    <h2>Barda</h2>
+    <div class="seg" id="gseg">
+      <button class="on" data-g="chap">Chapitre</button>
+      <button data-g="perso">Perso</button>
+      <button data-g="stones">Pierres</button>
+      <button data-g="vols">Vols</button>
+    </div>
+    <select class="sel" id="gsel" style="width:100%;max-width:none" aria-label="Choix"></select>
+    <div class="card" id="gear"></div>
+  </section>
+
+  <section class="view" id="v-tips">
+    <h2>Le savoir des Sages</h2>
+    <div class="card" id="tips" style="padding-top:0;padding-bottom:0"></div>
+    <div class="card ui" id="legend" style="font-size:14px"></div>
+  </section>
+</main>
+
+<nav id="nav">
+  <button class="on" data-v="team"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>Compagnie</button>
+  <button data-v="foes"><svg viewBox="0 0 24 24"><path d="M12 3c-4 0-7 3-7 7 0 2 1 4 3 5v3h8v-3c2-1 3-3 3-5 0-4-3-7-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/><path d="M10 18v3M14 18v3"/></svg>Ennemis</button>
+  <button data-v="gear"><svg viewBox="0 0 24 24"><path d="M5 19L17 7M14 4l6 6M4 20l3-1-2-2z"/><path d="M15 15l4 4M19 15l-4 4"/></svg>Barda</button>
+  <button data-v="tips"><svg viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 014 4v12H9a4 4 0 01-4-4z"/><path d="M9 8h5M9 12h5"/></svg>Savoir</button>
+</nav>
+
+<script>
+{
+/* ================= Données ================= */
+const STATS=["Force","Esprit","Constitution","Vitesse","Dextérité"];
+const SHORT=["FOR","ESP","CON","VIT","DEX"];
+const WHY=["dégâts mêlée","sorts et PA","PV, déf. Esprit","initiative","précision, tir"];
+
+/* Écus : [fond, couleur du motif, motif] */
+const EMB={
+ tree:'<path d="M20 9v26M20 16l-6-4M20 16l6-4M20 22l-7-4M20 22l7-4M20 28l-5-3M20 28l5-3" stroke="#f4f0e6" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="14" cy="8" r="1.2" fill="#f4f0e6"/><circle cx="20" cy="6" r="1.2" fill="#f4f0e6"/><circle cx="26" cy="8" r="1.2" fill="#f4f0e6"/>',
+ leaf:'<path d="M20 8c7 6 7 16 0 26c-7-10-7-20 0-26z" fill="#e8d9a0"/><path d="M20 12v20" stroke="#2f5a33" stroke-width="1.2"/>',
+ star:'<path d="M20 8l2.6 7.8H31l-6.7 4.9 2.6 7.9L20 23.7l-6.9 4.9 2.6-7.9L9 15.8h8.4z" fill="#dfe4ea"/>',
+ hammer:'<path d="M12 11h16v7H12z" fill="#e0b85a"/><path d="M20 18v17" stroke="#e0b85a" stroke-width="3.2" stroke-linecap="round"/>',
+ sun:'<circle cx="20" cy="20" r="6" fill="#f0c54e"/><g stroke="#f0c54e" stroke-width="2" stroke-linecap="round"><path d="M20 8v3M20 29v3M8 20h3M29 20h3M11.5 11.5l2 2M26.5 26.5l2 2M28.5 11.5l-2 2M13.5 26.5l-2 2"/></g>',
+ spear:'<path d="M20 7l3.5 7h-7z" fill="#f2efe6"/><path d="M20 14v21" stroke="#f2efe6" stroke-width="2.4" stroke-linecap="round"/><path d="M15 28h10" stroke="#e0b85a" stroke-width="2.2" stroke-linecap="round"/>'
+};
+const shield=(bg,m)=>`<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M3 3h34v19c0 11-8 18-17 21C11 40 3 33 3 22z" fill="${bg}" stroke="#c9a24f" stroke-width="2"/>${EMB[m]}</svg>`;
+
+/* Compétences : [nom VF, nom anglais, effet, tag, nomVFconfirmé] */
+const HEROES=[
+{id:"ber",name:"Berethor",bg:"#1d1d22",em:"tree",role:"Garde de la Citadelle du Gondor · épée et bouclier · meneur",
+ lore:"Le plus sûr bretteur de la Compagnie. En fin de partie, il frappe plus fort que le nain.",
+ builds:{"Épée":[3,1.5,2,2,2.5]},
+ prio:["<b>Force compagnie</b> dès que possible : elle renforce toute la ligne de front.","<b>Rage Citadelle</b> puis <b>Colère d'Ecthelion</b> (3 coups), ses attaques de base pour tout le jeu.","<b>Dernier Souffle</b> au plus vite côté Meneur : c'est lui qui fait passer le Gouffre de Helm.","<b>Tenez bon</b> contre les Berserkers et les Mûmakil qui étourdissent.","<b>Fléau des Ourouk</b> pour les vagues d'Uruk-hai, <b>Frappe brisante</b> pour baisser l'armure.","<b>Furie du Gondor</b> (5 coups) en fin de parcours, idéale avec Double Attaque."],
+ tip:"Pierre de Vile Ombre conseillée : Dissipation, Drain de santé, Parler Noir.",
+ trees:[["Art de l'épée",[
+  ["Frappe défensive","Defensive Strike","Chance de contre-attaque","",0],
+  ["Frappe étourdissante","Stunning Strike","Retarde le tour de l'ennemi","",0],
+  ["Frappe brisante","Shattering Strike","Baisse l'armure ennemie","top",1],
+  ["Rage Citadelle","Citadel Rage","2 coups","top",1],
+  ["Colère d'Ecthelion","Ecthelion Wrath","3 coups","top",1],
+  ["Frappe ciblée","Targeted Strike","Ignore l'armure","",0],
+  ["Frappe du gardien","Guardian Strike","Coup renforcé","",0],
+  ["Fléau des Ourouk","Uruk Bane","Bonus contre les Uruk-hai","",1],
+  ["Furie du Gondor","Gondor Rampage","5 coups","top",1]]],
+  ["Meneur",[
+  ["Force compagnie","Company Might","Dextérité, Constitution et Vitesse du groupe","top",1],
+  ["Compagnie Valar","Company Valor","Précision des alliés en hausse, celle des ennemis en baisse","",1],
+  ["Tenez bon","Standfast","Immunité à l'étourdissement","boss",1],
+  ["Dernier Souffle","Last Gasp","Le groupe ne tombe pas sous 1 PV un temps","boss",1],
+  ["Puissance de la compagnie","Company Power","Plus de coups critiques","",0],
+  ["Grâce de la Communauté","Fellowship Grace","Remplit plus vite la jauge du mode Parfait","boss",0],
+  ["Bouclier de courage","Shield of Courage","Immunité à la peur, retire les malus","boss",0],
+  ["Inspiration du capitaine","Captain's Inspire","Réduit le coût en PA","",0],
+  ["Appel aux armes","War Call","Assez redondant","skip",0]]]]},
+{id:"idr",name:"Idrial",bg:"#2f5a33",em:"leaf",role:"Elfe de la Lothlórien · guérisseuse · pouvoirs de l'Eau",
+ lore:"Envoyée par la Dame Galadriel. Ses défenses naturelles sont les plus faibles du groupe.",
+ builds:{"Esprit":[0.5,3.5,2,2.5,1],"Épée":[3,1,2,2,3]},
+ prio:["<b>Furie de Bruinen</b> : attaque d'Eau qui touche toujours, terrible contre gobelins et archers.","<b>Présent d'Elrond</b> puis <b>Présent de Galadriel</b> pour les soins.","<b>Hâte des elfes</b> sur ton meilleur frappeur (Berethor, ou Gandalf contre le Balrog).","<b>Purification</b> : annule la peur, les paralysies et les poisons.","<b>Pouvoir des Valar</b> (résurrection) puis <b>Aura des Valar</b> (résurrection automatique), vitales contre Sauron.","Passif <b>Frénésie</b> : deux actions d'Esprit de plus, elle a les PA pour en profiter."],
+ tip:"Prends tôt ses passifs défensifs. En voie Épée, la dernière technique est Furie de Gil-galad.",
+ trees:[["Pouvoirs d'esprit",[
+  ["Présent d'Elrond","Gift of Elrond","Soigne un allié","",1],
+  ["Furie de Bruinen","Loudwater Fury","Attaque d'Eau qui touche toujours","top",1],
+  ["Hâte des elfes","Haste of the Elves","Accélère un allié jusqu'à la fin du combat","top",1],
+  ["Drain d'inspiration","Drain Inspiration","Vole des PA","",0],
+  ["Purification","Cleanse Shadow","Retire les effets négatifs","top",1],
+  ["Pouvoir des Valar","Power of the Valar","Ressuscite un allié","",1],
+  ["Présent de Galadriel","Galadriel's Gift","Gros soin sur un allié","top",1],
+  ["Aura des Valar","Aura of the Valar","Résurrection automatique","boss",1],
+  ["Libation d'eau","Water Libation","Purifie tout le groupe","",0],
+  ["Invocation de l'eau","Water Summon","Invocation d'Eau","",0]]],
+  ["Passifs",[
+  ["Armure de mallorn","Mallorn Armor","Défense, à prendre tôt","top",0],
+  ["Maîtrise de la fortune","Fortune's Mastery","Défense, à prendre tôt","",0],
+  ["Frénésie","Frenzy","Deux actions d'Esprit en plus","top",1]]]]},
+{id:"ele",name:"Elegost",bg:"#33404f",em:"star",role:"Rôdeur Dúnedain · arc · contrôle du champ de bataille",
+ lore:"Il cherche son compagnon nain et un bien volé par un orque. Précis mais fragile.",
+ builds:{"Arc":[2,2,1.5,2,3.5]},
+ prio:["<b>Examiner</b> : révèle les points faibles de l'ennemi, à utiliser sur chaque nouveau boss.","<b>Fléau des créatures</b> : sa meilleure arme contre ouargues, Guetteur et bêtes.","<b>Flèches Sommeil</b> : presque tout le bestiaire y est sensible.","<b>Tir Paralysant</b> pour bloquer la mêlée, indispensable contre les trolls d'assaut.","<b>Perce volonté</b> pour achever, <b>Tir visé</b> qui touche à coup sûr contre Sauron.","Passifs dans l'ordre : Mains de l'archer, Frénésie, Volée de sommeil, Volée handicapante, Sommeil prolongé."],
+ tip:"Volée de sommeil + Flèches Sommeil blesse tous les ennemis, même ceux qui ne s'endorment pas.",
+ trees:[["Art de l'arc",[
+  ["Tir aveuglant","Blinding Shot","Baisse la précision ennemie","",0],
+  ["Tir visé","Aimed Shot","Touche toujours","top",1],
+  ["Tir drainant","Draining Shot","Soigne Elegost","top",0],
+  ["Fléau des créatures","Creature Bane","Bonus contre les bêtes","top",1],
+  ["Tir perce-bouclier","Shield Piercing","Baisse la défense de mêlée","",0],
+  ["Tir handicapant","Crippling Shot","Ralentit","top",0],
+  ["Tir clouant","Pinning Shot","Empêche les contre-attaques","",0],
+  ["Volée de flèches","Arrow Flurry","Touche deux ennemis","",0],
+  ["Perce volonté","Pierce Will","Attaque puissante","",1]]],
+  ["Art du rôdeur",[
+  ["Examiner","Examine","Montre PV et points faibles","top",1],
+  ["Flèches Sommeil","Arrows of Sleep","Endort une cible","top",1],
+  ["Grâce de feuille-des-rois","Kingsfoil Grace","Soin sur la durée","",0],
+  ["Flèche éclair","Flash Arrow","Aveugle tous les ennemis","",0],
+  ["Grâce d'athelas","Grace of Athelas","Régénération du groupe","",0],
+  ["Tempête du Nord","Northern Storm","Foudre sur la durée","",0],
+  ["Tir Paralysant","Paralyzing Shot","Bloque la mêlée","boss",1],
+  ["Flèche maudite","Cursed Arrow","Affaiblit le tir ennemi","",1],
+  ["Éclats de flèches","Arrow Splinters","Bloque les tirs","",0],
+  ["Racines de Fangorn","Fangorn Roots","Immobilise","",0]]]]},
+{id:"had",name:"Hadhod",bg:"#5a2a1e",em:"hammer",role:"Nain du clan de Fundin · hache et marteau · Terre et Feu",
+ lore:"Ses ancêtres ont fui la Moria. Il frappe fort, mais sa Dextérité naturelle est basse.",
+ builds:{"Guerrier":[3.5,1,2,1,3],"Esprit":[1,3.5,2,1.5,1]},
+ prio:["<b>Bouclier de pierre</b> : à combiner avec la provocation de Berethor.","<b>Choc débilitant</b> : ralentit et fait perdre des tours aux boss.","<b>Colère de Durin</b> (2 coups et étourdit) et <b>Rage des Montagnes</b>.","<b>Endurance aux flammes</b> rend le groupe presque invulnérable aux chefs gobelins de la Moria.","<b>Fêle armure</b> pour ouvrir les ennemis en armure, puis <b>Châtiment</b> (toujours critique)."],
+ tip:"Sors le marteau contre les ennemis en armure lourde et contre Grima.",
+ trees:[["Art de la hache",[
+  ["Fléau des gobelins","Goblin Bane","Bonus contre les gobelins","",0],
+  ["Blessure fendante","Cleaving Wound","Dégâts sur la durée","",0],
+  ["Choc débilitant","Crippling Smash","Ralentit, redoutable contre les boss","boss",1],
+  ["Colère de Durin","Durin Wrath","2 coups et étourdit","top",1],
+  ["Berserk","Berserk","Baisse toutes les stats de la cible","",0],
+  ["Fêle armure","Hew Armor","Baisse l'armure","",1],
+  ["Rage des Montagnes","Mountain Rage","2 coups","top",1],
+  ["Fente d'esprit","Spirit Cleave","Baisse la défense d'Esprit","",0],
+  ["Châtiment","Smite","Toujours critique","top",0],
+  ["Déchaînement de Durin","Rampage of Durin","4 coups","top",0]]],
+  ["Pouvoirs d'esprit",[
+  ["Taille-pierre","Stone Hewer","Attaque de Terre","",0],
+  ["Taille-montagne","Mountain Hewer","Terre, touche tous les ennemis","",0],
+  ["Furie de flammes","Flaming Fury","Attaque de Feu","",1],
+  ["Bouclier nain","Dwarven Shield","Blesse les attaquants","",0],
+  ["Flammes de ruine","Flames of Ruin","Feu sur la durée","",0],
+  ["Bouclier de pierre","Stone Shield","Protège un allié","top",1],
+  ["Endurance aux flammes","Endure Flame","Réduit les dégâts de Feu","top",0],
+  ["Bouclier de la montagne","Mountain Shield","Protège le groupe","",0],
+  ["Bouclier dévastateur","Devastating Shield","Blesse les attaquants","",0],
+  ["Appel du dragon","Dragon Calling","Invocation de Feu","",0]]]]},
+{id:"mor",name:"Morwen",bg:"#3c5a2a",em:"sun",role:"Guerrière du Penmark · double hache · voleuse",
+ lore:"Elle arrive avec un équipement de base et 58 points à répartir. Ne la jette pas tout de suite en première ligne.",
+ builds:{"Double hache":[3,0.5,3,2.5,2]},
+ prio:["<b>Répartis ses points</b> dès son arrivée (Constitution d'abord, elle est fragile).","<b>Blessures jumelles</b> ou <b>Blessures empoisonnées</b> : dégâts sur la durée très rentables.","<b>Vol d'objet</b> sur chaque boss : c'est la meilleure source d'armes du jeu (voir Barda, Vols).","<b>Fléau des Ouargues</b> contre les chevaucheurs de Sharku.","<b>Vol de santé</b> et <b>Vol d'action</b> pour durer.","<b>Colère de Penmark</b> (4 coups) puis <b>Furie des Rohirrim</b> (6 coups)."],
+ tip:"Pierre de Pure Lumière conseillée pour compenser sa fragilité. Évite Rage de Vierge.",
+ trees:[["Art de la double hache",[
+  ["Rage de Vierge","Rage of the Maiden","Attaque forte mais peu rentable","skip",1],
+  ["Blessures jumelles","Twin Wounds","Dégâts sur la durée, pas de contre","top",0],
+  ["Blessures empoisonnées","Poisoned Wounds","Poison qui s'aggrave","top",0],
+  ["Taille étourdissante","Stunning Cleave","Retarde l'ennemi","",0],
+  ["Taille vaillante","Valorous Cleave","Touche toujours","",0],
+  ["Fléau des Ouargues","Warg Bane","Bonus contre les ouargues","",1],
+  ["Colère de Penmark","Wrath of Penmark","4 coups","top",0],
+  ["Furie des Rohirrim","Rohirric Rampage","6 coups","top",0]]],
+  ["Art du vol",[
+  ["Vol d'objet","Steal Item","Vole un objet, à faire sur chaque boss","boss",0],
+  ["Vol de compétence","Seize Skill Points","Vole des points de compétence","",1],
+  ["Vol d'action","Steal Action","Vole des PA","top",0],
+  ["Vol de dextérité","Seize Dexterity","Vole de la Dextérité","",0],
+  ["Vol de force","Capture Strength","Vole de la Force","",0],
+  ["Vol de santé","Steal Health","Vole des PV","top",0],
+  ["Vol d'expérience","Steal Experience","Vole de l'expérience","",0],
+  ["Cape des plaines","Cloak of the Plains","Protection temporaire","",0]]]]},
+{id:"eao",name:"Eaoden",bg:"#7a2420",em:"spear",role:"Garde Royale du Rohan · lance · réserve de PV et PA",
+ lore:"Le dernier à rejoindre la Compagnie, gardien d'un secret sur le passé de Berethor.",
+ builds:{"Mêlée":[3,1,2.5,1.5,2.5],"Esprit":[0.5,3,2.5,2.5,1]},
+ prio:["<b>Craque Armure</b> : à répéter, elle ignore l'armure et mène à <b>Colère d'Edoras</b> (3 coups).","<b>Transfert de santé</b> et <b>Transfert d'esprit</b> : il recharge les autres en PV et PA.","<b>Dissipation</b> contre les Miroirs du Mordor et les Boucliers noirs des Orientaux.","<b>Drain de santé</b> : vers 1 600 dégâts, doublés avec Frénésie.","<b>Silence du mal</b> : coupe les sorts, indispensable contre le Roi-Sorcier au Pelennor.","<b>Furie du Gouffre</b> (5 coups) pour les boss."],
+ tip:"Il arrive tard : fais-le combattre souvent pour rattraper les niveaux.",
+ trees:[["Art de la lance",[
+  ["Craque Armure","Rupture Armor","Ignore l'armure, à répéter","top",1],
+  ["Rage de Rohirrim","Rohirric Rage","2 coups","",1],
+  ["Coup enragé","Enraging Blow","Transforme les dégâts en PA","",1],
+  ["Colère d'Edoras","Wrath of Edoras","3 coups","top",1],
+  ["Furie du Gouffre","Rampage of Helm","5 coups","boss",0]]],
+  ["Pouvoirs d'esprit",[
+  ["Transfert de santé","Channel Health","Donne des PV à un allié","top",0],
+  ["Dissipation","Dispel","Retire les buffs ennemis","top",0],
+  ["Puiser l'essence","Tap Essence","Convertit PV en PA","",0],
+  ["Transfert d'esprit","Channel Spirit","Donne des PA à un allié","top",0],
+  ["Drain de santé","Drain Health","Vole des PV","top",1],
+  ["Silence du mal","Silence Evil","Bloque les sorts ennemis","boss",0],
+  ["Absorption","Absorption","Dégâts reçus convertis en PA","",0],
+  ["Brise-armure","Shatter Armor","Baisse l'armure ennemie, monte la sienne","",0],
+  ["Miroir de bataille","Battle Mirror","Renvoie des dégâts","",0],
+  ["Sangsue d'essence","Leech Essence","Draine PV et PA sur la durée","",0]]]]}
+];
+
+const CHAPS=["Eregion","Ouest de la Moria","Est de la Moria","Gorges de l'Emnet","Plaines du Rohan","Gouffre de Helm","Osgiliath","Minas Tirith","Champs du Pelennor"];
+const FOES=[
+ ["Archers orques",0,"","",[],[],[],"Peu de PV : à abattre en premier. La Furie de Bruinen d'Idrial les tue d'un coup."],
+ ["Chef de clan orque",0,"","",[],[],[],"Sa Nuée de corbeaux est l'attaque la plus dangereuse du groupe : cible prioritaire."],
+ ["Ouargues affamés",0,"","",["Fléau des créatures"],[],[],"Fléau des créatures d'Elegost."],
+ ["Troll des cavernes",0,"","",["Perçant"],[],[],"Berethor le provoque pendant que Hadhod pose Bouclier de pierre."],
+ ["Guetteur de l'Eau",0,"boss","",["Feu"],["Eau"],["Sommeil","Entrave mêlée"],"Les attaques au corps à corps ne l'atteignent pas : Elegost (Fléau des créatures) et les sorts d'Idrial font le travail, Furie de flammes de Hadhod en appui. Récompense : Pierre d'Habile Artisan. Au 2e combat, Hâte des elfes sur Elegost."],
+ ["Ouargues albinos",1,"","",["Eau","Fléau des créatures"],[],[],"Idrial est la reine de ce chapitre."],
+ ["Chef de clan Gobelins Moria",1,"boss","",[],["Feu"],["Sommeil","Feu"],"Se soigne souvent et esquive beaucoup. Ses attaques sont de Feu : Endurance aux flammes de Hadhod. Ne lui lance pas de Feu, ça le soigne. Tue-le avant ses acolytes."],
+ ["Tambour Gobelin de la Moria",2,"boss","",[],[],["Racines","Sommeil","Entraves"],"Force compagnie tout de suite, puis rafale de dégâts."],
+ ["Chef de clan gobelin",2,"","",["Perçant"],[],[],"À tuer vite, il soigne ses alliés."],
+ ["Chef troll des cavernes",2,"","",[],[],[],"Sorts de zone. Sommeil, paralysie, Choc débilitant ou Frappe étourdissante."],
+ ["Balrog",2,"boss","",["Eau","Lumière"],["Feu (absorbe)"],["Étourdissement","Racines","Sommeil","Entraves"],"Éclair des Valar de Gandalf fait plus de 5 000 par coup. Avant : protection contre l'Ombre, Hâte des elfes sur Gandalf, Meneur. Tir aveuglant d'Elegost, Furie de Bruinen d'Idrial, Choc débilitant de Hadhod lui fait perdre des tours. Récompense : Pierre de Vile Ombre."],
+ ["Uruk-hai éclaireurs",3,"","",["Tranchant","Ombre"],[],[],"Le capitaine à l'arbalète est la vraie menace : abats-le en premier."],
+ ["Orques en armure",3,"","",["Écrasant"],[],[],"Le marteau de Hadhod."],
+ ["Grand Ouargue Dominant",3,"boss","",[],["Feu","Eau","Écrasant","Tranchant"],["Étourdissement","Racines","Sommeil"],"Choc débilitant de Hadhod pour le ralentir, puis Rage Citadelle et Perce volonté. Bouclier de pierre avec la provocation."],
+ ["Capitaine Nazgûl",3,"","",[],[],["Racines","Sommeil","Entraves"],"Coups faibles : combat long mais gagnable."],
+ ["Grima Langue de Serpent",4,"boss","",[],["Tranchant"],[],"Empoisonne-le tôt et garde tout le monde au-dessus de 1 000 PV, son Parler Noir peut tuer. Hadhod au marteau. Vole-lui sa hache avec Morwen. Récompense : Pierre de Pure Lumière."],
+ ["Sharku, capitaine des chevaucheurs",4,"boss","",["Eau","Écrasant"],[],[],"Fléau des Ouargues ou Rage de Vierge sur les subalternes, puis Rage des Montagnes, Colère d'Ecthelion, Coup enragé. Purification annule ses paralysies."],
+ ["Berserkers Uruk-hai",5,"","",[],[],[],"Rapides et brutaux, ils étourdissent : Tenez bon, Dernier Souffle, Aura des Valar. Les échelles derrière eux ont beaucoup de PV."],
+ ["Capitaine Troll d'Assaut",5,"boss","",[],[],["Sommeil"],"Aura des Valar et Présent de Galadriel, puis Force compagnie, Colère d'Ecthelion. Tir Paralysant d'Elegost, il ne s'endort pas. Poison de Morwen."],
+ ["Sapeurs Uruk-hai",5,"","",[],[],[],"Kamikazes : leur bombe dépasse 4 000 dégâts. Lents, tue-les avant qu'ils arrivent."],
+ ["Bataille finale du Gouffre",5,"boss","",[],[],[],"3 Berserkers et un troll avec renforts. Tenez bon, Compagnie Valar, attaques en mode Parfait. Si tu bloques, fais monter le Meneur de Berethor jusqu'à Dernier Souffle."],
+ ["Gothmog, chef de l'armée des Orques",6,"boss","",["Feu","Lumière"],["Écrasant"],["Étourdissement","Racines","Sommeil","Entraves","Lenteur"],"Volée capitaine de Faramir sur les archers, Elegost et Idrial à distance, puis Colère d'Ecthelion. 2e combat : Craque Armure et Rage de Rohirrim d'Eaoden, dissipe les Miroirs du Mordor."],
+ ["Archers orques du Mordor",6,"","",[],[],[],"Leur tir bloque la mêlée : en premier."],
+ ["Capitaine orque du Mordor",6,"","",[],[],[],"Son Miroir du Mordor renvoie la mêlée : Dissipation d'Eaoden."],
+ ["Capitaine Nazgûl Féroce Ailé",6,"boss","",[],[],[],"Double attaque et Colère d'Ecthelion de Berethor, puis Rage des Montagnes de Hadhod. Il sème la Peur : Purification."],
+ ["Roi-Sorcier (Osgiliath)",6,"boss","",[],[],[],"Intouchable jusqu'à un événement du scénario. Ensuite : Hâte sur Berethor, Aura des Valar sur Idrial, Colère d'Ecthelion. Berethor est immunisé à la peur."],
+ ["Vétérans orientaux",7,"","",[],[],[],"Endorment le groupe et posent des Boucliers noirs : en premier, ou Dissipation."],
+ ["Capitaine Nazgûl Féroce Ailé (Minas Tirith)",7,"","",[],[],[],"Attaques handicapantes pour l'empêcher d'agir. Morwen peut lui voler une hache."],
+ ["Roi-Sorcier d'Angmar",7,"boss","",["Lumière","Écrasant","Perçant","Entrave d'Esprit"],["Ombre"],[],"Hâte sur Gandalf, Éclair des Valar, Double Attaque et Colère d'Ecthelion de Berethor."],
+ ["Mûmakil d'Harad",8,"","",["Perçant"],[],["Beaucoup d'effets"],"Peu de dégâts mais énormément de PV. Colère d'Ecthelion, Furie du Gondor, Colère d'Edoras, Colère de Durin. Tenez bon contre leur Piétinement qui étourdit."],
+ ["Roi-Sorcier (Pelennor)",8,"boss","",["Lumière","Écrasant","Perçant","Entrave d'Esprit"],["Ombre"],[],"Contre-attaque sans cesse et esquive. Son Dévorer la chair le soigne : Silence du mal d'Eaoden. Aura des Valar tôt, Purification contre la peur, Compagnie Valar. Vol d'objet de Morwen."],
+ ["Sauron, Seigneur des Ténèbres",8,"boss","",["Entrave d'Esprit"],[],["Presque tout"],"N'esquive jamais. Aura des Valar sur tout le monde, Dernier Souffle. Furie du Gondor en Double Attaque, Eaoden en 3e attaquant, Tir visé d'Elegost. Ses attaques immobilisent ou bloquent la magie."]
+];
+
+const GEAR=[
+ /* [chapitre, perso, objet, comment, vf] */
+ [0,"Berethor","Bouclier d'éclaireur Gondorien 3A","Premier coffre",1],
+ [0,"Berethor","Anneau de protection de Lothlorien 3A","Cul-de-sac après la sauvegarde",1],
+ [0,"Groupe","Pierre d'Habile Artisan","Guetteur de l'Eau",1],
+ [0,"Groupe","Pierres d'Action et de Santé brisées","Sur le chemin",1],
+ [1,"Hadhod","Haubert nain en velours et Tabard de Nain en velours","Sarcophage, une fois les 7 runes trouvées",1],
+ [1,"Hadhod","Avant-bras de Nain en cuir bouilli","2e Guetteur",1],
+ [1,"Berethor","Casque de Garde de la Citadelle en acier","",1],
+ [1,"Berethor","Cimeterre en fer d'Isengard 3A","",0],
+ [1,"Elegost","Arc long en frêne de l'Ithilien 3A","",0],
+ [1,"Idrial","Broche de protection d'armes d'Eregion 1A","2e Guetteur",0],
+ [2,"Groupe","Pierre de Vile Ombre","Balrog",1],
+ [3,"Idrial","Fauchon en acier de Fangorn 3A","",0],
+ [3,"Elegost","Arc court du Rohan 3A","",0],
+ [3,"Hadhod","Hache à mortaiser Nain 3A en acier","",1],
+ [3,"Idrial","Amulette d'esquive d'Eregion 1A","",1],
+ [4,"Groupe","Pierre de Pure Lumière","Grima",1],
+ [4,"Morwen","Hache à mortaiser en or du Rohan 3A","Vol sur Grima",0],
+ [4,"Elegost","Broche de force de Rohirrim","Vol sur Sharku",0],
+ [4,"Morwen","Hache perçante de Morgul 3A en fer","",1],
+ [4,"Berethor","Bouclier de la Garde Royale 3A","",1],
+ [5,"Hadhod","Marteau de Nain 3A en mithril","Quête du marteau de Helm",1],
+ [5,"Eaoden","Pique en fer d'Uruk-hai 3A","",0],
+ [5,"Idrial","Tiare en argent des Galadhrim 3A","",0],
+ [6,"Morwen","Hache de combat de Khazad-dûm 3A","Vol",0],
+ [6,"Berethor","Épée longue en acier de Minas Tirith 2A","",0],
+ [6,"Hadhod","Hache double en mithril de Nain 2A","Égouts",0],
+ [6,"Berethor","Bouclier d'Oriental 3A","Dans l'eau des égouts",1],
+ [7,"Morwen","Hache d'abattage en or du Rohan 3A","Vol sur le Nazgûl ailé",0],
+ [7,"Berethor","Épée des Intendants de Minas Tirith","",0],
+ [7,"Elegost","Avant-bras en mithril de Minas Tirith","",0],
+ [7,"Eaoden","Lance d'Homme sauvage du Pays de Dun","",0],
+ [8,"Morwen","Hache de combat en argent du Rohan 3A","Vol sur le Roi-Sorcier",0],
+ [8,"Eaoden","Lance en argent de la Dame de Lórien 2A","",0],
+ [8,"Berethor","Épée en mithril des Valar 1A","Front du Pelennor",0],
+ [8,"Groupe","Pierres anciennes (Action, Armure, Santé, Esprit)","Sur le chemin",1],
+ [9,"Berethor","Épée d'Isildur, Haut Roi du Gondor","Mode Maléfique",1],
+ [9,"Berethor","Bouclier d'Orque du Mordor 3A","Mode Maléfique, Ouest de la Moria",1],
+ [9,"Berethor","Lame vile de Morgul 3A","Mode Maléfique, Est de la Moria",1],
+ [9,"Berethor","Cimeterre d'Oriental 3A en acier","Mode Maléfique, Rohan",1],
+ [9,"Berethor","Avant-bras noirs de bataille du Numénor","Mode Maléfique, Gouffre de Helm",1],
+ [9,"Hadhod","Marteau de Nain 2A en mithril","Mode Maléfique, Minas Tirith",1],
+ [9,"Eaoden","Lance d'Eregion 2A en or","Mode Maléfique, Minas Tirith",1],
+ [9,"Groupe","Pierre de Parade perçant polie","Mode Maléfique, Emnet",1]
+];
+const GCHAPS=[...CHAPS,"Mode Maléfique"];
+const STONES=[
+ ["Pierre d'Habile Artisan","Débloque l'artisanat d'objets","Guetteur de l'Eau"],
+ ["Pierre de Vile Ombre","Débloque l'Ombre : Dissipation, Drain de santé, Parler Noir","Balrog"],
+ ["Pierre de Pure Lumière","Débloque la Lumière","Grima"],
+ ["Pierre d'Action","Plus de PA. Brisée, polie puis ancienne","Partout"],
+ ["Pierre de Santé","Plus de PV","Partout"],
+ ["Pierre d'Armure","Plus d'armure. Usée, polie puis ancienne","Partout"],
+ ["Pierre d'Esprit","Plus de dégâts d'Esprit, mais moins de PV et de PA","Osgiliath, Pelennor"],
+ ["Pierres de Contre","Résistance à l'Eau, au Feu, à la Terre ou à l'Ombre","Selon le chapitre"],
+ ["Pierres de Parade","Défense contre l'écrasant, le tranchant ou le perçant","Selon le chapitre"]
+];
+const TIPS=[
+ ["Les cinq caractéristiques","<b>Force</b> : dégâts en mêlée. <b>Dextérité</b> : toucher, dégâts à distance, esquive. <b>Vitesse</b> : initiative et esquive en mêlée. <b>Constitution</b> : PV et défense d'Esprit. <b>Esprit</b> : puissance des sorts et réserve de PA. Environ 2 points à placer par niveau, le reste monte tout seul."],
+ ["Choisis toi-même tes savoirs","Chaque compétence réussie rapporte un point dans son arbre. Surveille le menu Savoirs : si tu laisses faire le jeu, il choisit souvent une technique moins utile."],
+ ["Compétences plutôt qu'attaque simple","Elles font progresser les arbres. En début de jeu, dépense tes PA sans compter : la montée de niveau les recharge."],
+ ["Types de dégâts","<b>Tranchant</b> : ennemis peu protégés comme les Uruk-hai. <b>Perçant</b> : grosses créatures, trolls, mûmakil. <b>Écrasant</b> : armures lourdes. Une attaque d'arme dépend de ta Dextérité et de l'armure adverse ; un sort d'Esprit touche toujours."],
+ ["Éléments","Eau (Idrial), Terre et Feu (Hadhod), Lumière et Ombre (pierres elfiques). Beaucoup d'ennemis redoutables frappent par l'Ombre : équipe des Pierres de Contre à l'Ombre."],
+ ["Ordre des tours","Regarde la file d'attente et achève d'abord ceux que tu peux tuer avant qu'ils jouent."],
+ ["Changer de compagnon","La gâchette gauche échange les personnages sans coût en PA. Ceux de l'arrière peuvent encore soigner ou renforcer."],
+ ["Expérience","Un compagnon qui ne se bat pas gagne moitié moins d'XP, et les bonus de quête ne vont qu'au chef du groupe. Pense à prendre Morwen et Eaoden comme chef à leur arrivée. L'option Voyager permet de revenir s'entraîner."],
+ ["Objets de groupe","Lembas (PV), Médecine elfique (résurrection), Feuille de Longoulet, Feu d'Orthanc et Rhubarbe (dégâts élémentaires), Sang de Sauron (Ombre), Champignons (PA doublés pour le combat)."],
+ ["Altérations","Lenteur, Peur, Poison, Blessure, Entraves (mêlée, tir, Esprit), Racines, Sommeil, Étourdissement. Purification d'Idrial, ou change le compagnon touché."]
+];
+
+/* ================= Outils ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TAG={top:'<span class="tag t-top">clé</span>',boss:'<span class="tag t-boss">boss</span>',skip:'<span class="tag t-skip">à éviter</span>'};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+let S={hero:"ber",pane:"stats",done:{},stats:{},build:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("ta2")||"{}"));}catch(e){}
+const save=()=>{try{localStorage.setItem("ta2",JSON.stringify(S));}catch(e){}};
+const H=()=>HEROES.find(h=>h.id===S.hero);
+const pts=n=>n+(n>1?" points":" point");
+
+/* ================= Compagnie ================= */
+function renderShields(){
+  $("#shields").innerHTML=HEROES.map(h=>`<button class="sh ${h.id===S.hero?'on':''}" data-h="${h.id}" aria-label="${h.name}">${shield(h.bg,h.em)}<span>${h.name}</span></button>`).join("");
+  $("#role").textContent=H().role;
+}
+function heroData(h){
+  if(!S.stats[h.id]) S.stats[h.id]={lvl:1,pts:2,v:[10,10,10,10,10]};
+  const b=Object.keys(h.builds); if(!S.build[h.id]||!h.builds[S.build[h.id]]) S.build[h.id]=b[0];
+  return S.stats[h.id];
+}
+/* Recommandation : on place chaque point sur la stat la plus en retard par rapport à la part visée */
+function recommend(v,w,n){
+  const cur=v.slice(), add=[0,0,0,0,0], W=w.reduce((a,b)=>a+b,0);
+  for(let k=0;k<n;k++){
+    const T=cur.reduce((a,b)=>a+b,0)||1;
+    let best=0,bg=-1e9;
+    for(let i=0;i<5;i++){const g=w[i]/W-cur[i]/T; if(g>bg){bg=g;best=i;}}
+    cur[best]++; add[best]++;
+  }
+  return add;
+}
+function renderStats(){
+  const h=H(), d=heroData(h), w=h.builds[S.build[h.id]], W=w.reduce((a,b)=>a+b,0);
+  const T=d.v.reduce((a,b)=>a+b,0)||1, n=Math.max(0,Math.min(200,d.pts|0));
+  const add=recommend(d.v,w,n);
+  const maxShare=Math.max(...w.map(x=>x/W),...d.v.map(x=>x/T))*1.15;
+  const parts=add.map((a,i)=>a?`+${a} ${STATS[i]}`:null).filter(Boolean);
+  const main=add.indexOf(Math.max(...add));
+  const builds=Object.keys(h.builds);
+  $("#p-stats").innerHTML=`<div class="card">
+    ${builds.length>1?`<div class="builds">${builds.map(b=>`<button class="chip ${b===S.build[h.id]?'on':''}" data-b="${b}">Voie ${b}</button>`).join("")}</div>`:""}
+    <div class="row2">
+      <div class="field"><label for="lvl">Niveau actuel</label><div class="stepper"><button data-s="lvl" data-d="-1" aria-label="Moins">−</button><input id="lvl" inputmode="numeric" data-f="lvl" value="${d.lvl}"><button data-s="lvl" data-d="1" aria-label="Plus">+</button></div></div>
+      <div class="field"><label for="pts">Points à placer</label><div class="stepper"><button data-s="pts" data-d="-1" aria-label="Moins">−</button><input id="pts" inputmode="numeric" data-f="pts" value="${d.pts}"><button data-s="pts" data-d="1" aria-label="Plus">+</button></div></div>
+    </div>
+    <div style="margin-top:4px">${STATS.map((s,i)=>`
+      <div class="st ${add[i]&&i===main?'hl':''}">
+        <div class="lb">${s}<small>${WHY[i]}</small></div>
+        <div class="bar"><i style="width:${(d.v[i]/T/maxShare*100).toFixed(1)}%"></i><b style="left:${(w[i]/W/maxShare*100).toFixed(1)}%"></b></div>
+        <div class="stepper"><button data-s="v${i}" data-d="-1" aria-label="Moins ${s}">−</button><input inputmode="numeric" data-f="v${i}" aria-label="${s}" value="${d.v[i]}"><button data-s="v${i}" data-d="1" aria-label="Plus ${s}">+</button></div>
+      </div>`).join("")}
+    </div>
+    <div class="legendline"><b></b>trait rouge : la part visée pour la voie ${esc(S.build[h.id])}</div>
+    <div class="verdict" aria-live="polite">
+      ${n?`<div class="k">Au prochain niveau, place :</div><div class="big">${parts.join(" · ")}</div>
+      <p>${STATS[main]} est la plus en retard (${Math.round(d.v[main]/T*100)} % de ses stats, objectif ${Math.round(w[main]/W*100)} %).</p>`
+      :`<div class="big">Aucun point à placer</div><p>Indique combien de points le jeu te donne.</p>`}
+    </div>
+    ${n?`<button class="btn main" id="apply">J'ai placé ces ${pts(n)} · niveau ${d.lvl+1}</button>`:""}
+  </div>`;
+}
+function renderOrdre(){
+  const h=H();
+  $("#p-ordre").innerHTML=`<div class="card"><p class="lore">${h.lore}</p><ol class="prio">${h.prio.map(p=>`<li><span>${p}</span></li>`).join("")}</ol><div class="note">${h.tip}</div></div>`;
+}
+let curTree=0;
+function renderSavoirs(){
+  const h=H(); if(curTree>=h.trees.length) curTree=0;
+  let ok=0,tot=0; h.trees.forEach((t,ti)=>t[1].forEach((s,si)=>{tot++; if(S.done[h.id+ti+"-"+si]) ok++;}));
+  const t=h.trees[curTree];
+  $("#p-savoirs").innerHTML=`<div class="chips">${h.trees.map((x,i)=>`<button class="chip ${i===curTree?'on':''}" data-t="${i}">${x[0]}</button>`).join("")}</div>
+  <div class="card">
+    <div class="progress"><span>${ok} sur ${tot} appris</span><div class="bar"><i style="width:${tot?ok/tot*100:0}%;background:var(--good)"></i></div></div>
+    <div style="margin-top:4px">${t[1].map((s,si)=>{const k=h.id+curTree+"-"+si;return `<label class="sk"><input type="checkbox" data-k="${k}" ${S.done[k]?'checked':''}><div><div class="n">${s[0]}${s[4]?'':'<span class="tr"> ≈</span>'}${s[3]?TAG[s[3]]:''}</div><div class="d">${s[2]} <span class="en">· ${s[1]}</span></div></div></label>`}).join("")}</div>
+  </div>`;
+}
+function renderTeam(){renderShields();renderStats();renderOrdre();renderSavoirs();}
+
+$("#shields").addEventListener("click",e=>{const b=e.target.closest(".sh");if(!b)return;S.hero=b.dataset.h;curTree=0;save();renderTeam();});
+$("#seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.pane=b.dataset.p;save();showPane();});
+function showPane(){document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x.dataset.p===S.pane));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+S.pane));}
+function setField(f,val){
+  const d=S.stats[S.hero]; val=Math.max(f==="lvl"?1:0,Math.min(f==="lvl"?99:999,val|0));
+  if(f==="lvl")d.lvl=val; else if(f==="pts")d.pts=val; else d.v[+f.slice(1)]=val;
+  save();
+}
+$("#p-stats").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  if(b.dataset.b){S.build[S.hero]=b.dataset.b;save();renderStats();return;}
+  if(b.id==="apply"){const d=S.stats[S.hero],h=H();const add=recommend(d.v,h.builds[S.build[h.id]],d.pts);d.v=d.v.map((x,i)=>x+add[i]);d.lvl=Math.min(99,d.lvl+1);save();renderStats();return;}
+  if(b.dataset.s){const d=S.stats[S.hero],f=b.dataset.s;const cur=f==="lvl"?d.lvl:f==="pts"?d.pts:d.v[+f.slice(1)];setField(f,cur+(+b.dataset.d));renderStats();}
+});
+$("#p-stats").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;setField(f,parseInt(e.target.value,10)||0);renderStats();});
+$("#p-stats").addEventListener("focusin",e=>{if(e.target.dataset.f)e.target.select();});
+$("#p-savoirs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;curTree=+b.dataset.t;renderSavoirs();});
+$("#p-savoirs").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)S.done[k]=1;else delete S.done[k];save();renderSavoirs();});
+
+/* ================= Ennemis ================= */
+let fBoss=false;
+$("#chap").innerHTML=`<option value="-1">Tous</option>`+CHAPS.map((c,i)=>`<option value="${i}">${c}</option>`).join("");
+function renderFoes(){
+  const q=norm($("#q").value.trim()), c=+$("#chap").value;
+  $("#foeChips").innerHTML=`<button class="chip ${fBoss?'on':''}" id="bossOnly">Boss seulement</button><span class="legendline" style="margin:0"><span class="pill weak">▲ faible</span><span class="pill strong">▼ résiste</span><span class="pill immu">✕ immunisé</span></span>`;
+  const list=FOES.filter(f=>(c<0||f[1]===c)&&(!fBoss||f[2])&&(!q||norm([f[0],CHAPS[f[1]],f[7],...f[4],...f[5],...f[6]].join(" ")).includes(q)));
+  const P=(a,cl,s)=>a.map(x=>`<span class="pill ${cl}">${s} ${esc(x)}</span>`).join("");
+  $("#foes").innerHTML=list.length?list.map(f=>`<details class="foe"><summary><span class="n">${esc(f[0])}${f[2]?TAG.boss:''}</span><span class="c">${CHAPS[f[1]]}</span>${(f[4].length+f[5].length+f[6].length)?`<span class="pills">${P(f[4],"weak","▲")}${P(f[5],"strong","▼")}${P(f[6],"immu","✕")}</span>`:''}</summary><p class="tip">${esc(f[7])}</p></details>`).join(""):'<div class="empty">Aucun ennemi ne correspond.</div>';
+}
+$("#q").addEventListener("input",renderFoes);
+$("#chap").addEventListener("change",renderFoes);
+$("#foeChips").addEventListener("click",e=>{if(e.target.id==="bossOnly"){fBoss=!fBoss;renderFoes();}});
+
+/* ================= Barda ================= */
+let gMode="chap";
+const NAMES=["Berethor","Idrial","Elegost","Hadhod","Morwen","Eaoden","Groupe"];
+function fillGsel(){
+  const s=$("#gsel");
+  if(gMode==="chap"){s.style.display="";s.innerHTML=GCHAPS.map((c,i)=>`<option value="${i}">${c}</option>`).join("");}
+  else if(gMode==="perso"){s.style.display="";s.innerHTML=NAMES.map(n=>`<option>${n}</option>`).join("");s.value=H().name;}
+  else s.style.display="none";
+}
+function renderGear(){
+  const v=$("#gsel").value, row=(who,g)=>`<div class="gear"><div class="who">${esc(who)}</div><div><div class="it">${esc(g[2])}${g[4]?'':'<span class="tr"> ≈</span>'}</div>${g[3]?`<div class="how">${esc(g[3])}</div>`:''}</div></div>`;
+  let html="";
+  if(gMode==="chap") html=GEAR.filter(g=>g[0]===+v).map(g=>row(g[1],g)).join("");
+  else if(gMode==="perso") html=GEAR.filter(g=>g[1]===v).map(g=>row(GCHAPS[g[0]].replace("Champs du ","").replace("Ouest de la ","O. ").replace("Est de la ","E. ").replace("Mode Maléfique","Maléfique").replace("Gorges de l'","").replace("Plaines du ",""),g)).join("");
+  else if(gMode==="stones") html=STONES.map(s=>`<div class="stone"><b>${s[0]}</b><span>${s[1]} · ${s[2]}</span></div>`).join("");
+  else html=`<p style="margin:2px 0 6px">Apprends <b>Vol d'objet</b> à Morwen et utilise-le sur chaque boss.</p>`+GEAR.filter(g=>/^Vol/.test(g[3])).map(g=>row(g[1],g)).join("");
+  $("#gear").innerHTML=html||'<div class="empty">Rien de noté ici.</div>';
+}
+$("#gseg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gMode=b.dataset.g;document.querySelectorAll("#gseg button").forEach(x=>x.classList.toggle("on",x===b));fillGsel();renderGear();});
+$("#gsel").addEventListener("change",renderGear);
+
+/* ================= Savoir ================= */
+$("#tips").innerHTML=TIPS.map(t=>`<details class="tipd"><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join("");
+$("#legend").innerHTML=`<p style="margin:0 0 6px"><span class="tag t-top" style="margin:0">clé</span> à prendre en priorité · <span class="tag t-boss">boss</span> taillé pour les boss · <span class="tag t-skip">à éviter</span></p>
+<p style="margin:0 0 6px">Les noms marqués <b>≈</b> sont traduits de la version anglaise : le nom exact peut différer dans ton jeu. Le nom anglais est indiqué en petit.</p>
+<p style="margin:0 0 8px;color:var(--mute)">Stats et savoirs cochés restent sur cet appareil.</p>
+<button class="chip" id="reset">Tout effacer</button>`;
+$("#legend").addEventListener("click",e=>{if(e.target.id==="reset"){S.done={};S.stats={};save();renderTeam();e.target.textContent="Effacé";}});
+
+/* ================= Navigation ================= */
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));
+  if(b.dataset.v==="gear"&&gMode==="perso"){fillGsel();renderGear();}
+  window.scrollTo(0,0);});
+
+renderTeam();showPane();renderFoes();fillGsel();renderGear();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
+}
+</script>
+</body>
+</html>
