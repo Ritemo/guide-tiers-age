@@ -1,5 +1,5 @@
 // Changer ce numéro à chaque modification de l'appli, sinon les téléphones gardent l'ancienne version.
-const CACHE = "tiers-age-v2";
+const CACHE = "tiers-age-v3";
 const FICHIERS = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", e => {

@@ -261,101 +261,120 @@ const HEROES=[
 {id:"ber",name:"Berethor",bg:"#1d1d22",em:"tree",role:"Garde de la Citadelle du Gondor · épée et bouclier · meneur",
  lore:"Le plus sûr bretteur de la Compagnie. En fin de partie, il frappe plus fort que le nain.",
  builds:{"Épée":[3,1.5,2,2,2.5]},
- prio:["<b>Force compagnie</b> dès que possible : elle renforce toute la ligne de front.","<b>Rage Citadelle</b> puis <b>Colère d'Ecthelion</b> (3 coups), ses attaques de base pour tout le jeu.","<b>Dernier Souffle</b> au plus vite côté Meneur : c'est lui qui fait passer le Gouffre de Helm.","<b>Tenez bon</b> contre les Berserkers et les Mûmakil qui étourdissent.","<b>Fléau des Ourouk</b> pour les vagues d'Uruk-hai, <b>Frappe brisante</b> pour baisser l'armure.","<b>Furie du Gondor</b> (5 coups) en fin de parcours, idéale avec Double Attaque."],
+ prio:["<b>Force compagnie</b> dès que possible : elle renforce toute la ligne de front.","<b>Rage Citadelle</b> puis <b>Colère d'Ecthelion</b> (3 coups), ses attaques de base pour tout le jeu.","<b>Dernier souffle</b> au plus vite côté Meneur : c'est lui qui fait passer le Gouffre de Helm.","<b>Tenez bon</b> contre les Berserkers et les Mûmakil qui étourdissent.","<b>Fléau des Ourouk</b> pour les vagues d'Uruk-hai, <b>Frappe brisante</b> pour baisser l'armure.","<b>Furie du Gondor</b> (5 coups) en fin de parcours, idéale avec Double Attaque."],
  tip:"Pierre de Vile Ombre conseillée : Dissipation, Drain de santé, Parler Noir.",
- trees:[["Art de l'épée",[
-  ["Frappe défensive","Defensive Strike","Chance de contre-attaque","",0],
-  ["Frappe étourdissante","Stunning Strike","Retarde le tour de l'ennemi","",0],
+ trees:[["Art de l'Épée",[
+  ["Frappe gardienne","Guardian Strike","Attaque de base renforcée","",1],
+  ["Fléau des Orques","Orc Bane","Bonus contre les orques","",1],
   ["Frappe brisante","Shattering Strike","Baisse l'armure ennemie","top",1],
+  ["Contre-attaque","Counter Attack","Plus de chances de contrer automatiquement","",1],
   ["Rage Citadelle","Citadel Rage","2 coups","top",1],
-  ["Colère d'Ecthelion","Ecthelion Wrath","3 coups","top",1],
-  ["Frappe ciblée","Targeted Strike","Ignore l'armure","",0],
-  ["Frappe du gardien","Guardian Strike","Coup renforcé","",0],
   ["Fléau des Ourouk","Uruk Bane","Bonus contre les Uruk-hai","",1],
-  ["Furie du Gondor","Gondor Rampage","5 coups","top",1]]],
+  ["Colère d'Ecthelion","Ecthelion Wrath","3 coups","top",1],
+  ["Frappe défensive","Defensive Strike","Attaque défensive (voir l'aide du jeu)","",1],
+  ["Frappe ciblée","Targeted Strike","Ignore l'armure","",1],
+  ["Frappe de choc","Stunning Strike","Retarde le tour de l'ennemi","",1],
+  ["Furie du Gondor","Gondor Rampage","5 coups d'affilée","top",1]]],
   ["Meneur",[
   ["Force compagnie","Company Might","Dextérité, Constitution et Vitesse du groupe","top",1],
-  ["Compagnie Valar","Company Valor","Précision des alliés en hausse, celle des ennemis en baisse","",1],
+  ["Compagnie Valar","Company Valor","Précision des alliés en hausse","",1],
   ["Tenez bon","Standfast","Immunité à l'étourdissement","boss",1],
-  ["Dernier Souffle","Last Gasp","Le groupe ne tombe pas sous 1 PV un temps","boss",1],
-  ["Puissance de la compagnie","Company Power","Plus de coups critiques","",0],
-  ["Grâce de la Communauté","Fellowship Grace","Remplit plus vite la jauge du mode Parfait","boss",0],
-  ["Bouclier de courage","Shield of Courage","Immunité à la peur, retire les malus","boss",0],
-  ["Inspiration du capitaine","Captain's Inspire","Réduit le coût en PA","",0],
-  ["Appel aux armes","War Call","Assez redondant","skip",0]]]]},
+  ["Communauté pure","","Rend des PA à tout le groupe à chaque tour","top",1],
+  ["Appel de guerre","War Call","Assez redondant","skip",1],
+  ["Résistance groupe","Company Resistance","Moins de dégâts d'Esprit pour le groupe","",1],
+  ["Retraite tous","","Fuite du combat","",1],
+  ["Rallier compagnie","","Voir l'aide du jeu","",1],
+  ["Grâce Royale","","Voir l'aide du jeu","",1],
+  ["Bouclier courage","Shield of Courage","Immunité à la peur, retire les malus","boss",1],
+  ["Dernier souffle","Last Gasp","Le groupe ne tombe pas sous 1 PV un temps","boss",1],
+  ["Cri de guerre","","Voir l'aide du jeu","",1],
+  ["Pouvoir Compagnie","Company Power","Plus de coups critiques","",1],
+  ["Capitaine inspiré","Captain's Inspire","Réduit le coût des actions du groupe un temps","",1]]]]},
 {id:"idr",name:"Idrial",bg:"#2f5a33",em:"leaf",role:"Elfe de la Lothlórien · guérisseuse · pouvoirs de l'Eau",
  lore:"Envoyée par la Dame Galadriel. Ses défenses naturelles sont les plus faibles du groupe.",
  builds:{"Esprit":[0.5,3.5,2,2.5,1],"Épée":[3,1,2,2,3]},
- prio:["<b>Furie de Bruinen</b> : attaque d'Eau qui touche toujours, terrible contre gobelins et archers.","<b>Présent d'Elrond</b> puis <b>Présent de Galadriel</b> pour les soins.","<b>Hâte des elfes</b> sur ton meilleur frappeur (Berethor, ou Gandalf contre le Balrog).","<b>Purification</b> : annule la peur, les paralysies et les poisons.","<b>Pouvoir des Valar</b> (résurrection) puis <b>Aura des Valar</b> (résurrection automatique), vitales contre Sauron.","Passif <b>Frénésie</b> : deux actions d'Esprit de plus, elle a les PA pour en profiter."],
- tip:"Prends tôt ses passifs défensifs. En voie Épée, la dernière technique est Furie de Gil-galad.",
- trees:[["Pouvoirs d'esprit",[
+ prio:["<b>Furie de Bruinen</b> : attaque d'Eau qui touche toujours, terrible contre gobelins et archers.","<b>Présent d'Elrond</b> puis <b>Présent Galadriel</b> pour les soins.","<b>Hâte des Elfes</b> sur ton meilleur frappeur (Berethor, ou Gandalf contre le Balrog).","<b>Purification</b> : annule la peur, les paralysies et les poisons.","<b>Pouvoir des Valar</b> (résurrection) puis <b>Aura des Valar</b> (résurrection automatique), vitales contre Sauron.","<b>Etalon de l'Eau</b> en fin d'arbre : grand Esprit de l'Eau contre plusieurs ennemis."],
+ tip:"En voie Épée, vise Frappe destinée (touche toujours) puis Furie de Gil-galad.",
+ trees:[["Pouvoirs d'Esprit",[
   ["Présent d'Elrond","Gift of Elrond","Soigne un allié","",1],
   ["Furie de Bruinen","Loudwater Fury","Attaque d'Eau qui touche toujours","top",1],
-  ["Hâte des elfes","Haste of the Elves","Accélère un allié jusqu'à la fin du combat","top",1],
-  ["Drain d'inspiration","Drain Inspiration","Vole des PA","",0],
-  ["Purification","Cleanse Shadow","Retire les effets négatifs","top",1],
-  ["Pouvoir des Valar","Power of the Valar","Ressuscite un allié","",1],
-  ["Présent de Galadriel","Galadriel's Gift","Gros soin sur un allié","top",1],
+  ["Hâte des Elfes","Haste of the Elves","Accélère un allié jusqu'à la fin du combat","top",1],
+  ["Drain inspiration","Drain Inspiration","Vole des PA","",1],
+  ["Présent Galadriel","Galadriel's Gift","Rend beaucoup de PV à un allié","top",1],
+  ["Purification","Cleanse Shadow","Retire peur, paralysie, poison","top",1],
   ["Aura des Valar","Aura of the Valar","Résurrection automatique","boss",1],
-  ["Libation d'eau","Water Libation","Purifie tout le groupe","",0],
-  ["Invocation de l'eau","Water Summon","Invocation d'Eau","",0]]],
-  ["Passifs",[
-  ["Armure de mallorn","Mallorn Armor","Défense, à prendre tôt","top",0],
-  ["Maîtrise de la fortune","Fortune's Mastery","Défense, à prendre tôt","",0],
-  ["Frénésie","Frenzy","Deux actions d'Esprit en plus","top",1]]]]},
+  ["Pouvoir des Valar","Power of the Valar","Ressuscite un allié","",1],
+  ["Endurance Valinor","","Voir l'aide du jeu","",1],
+  ["Hâte valeureuse","","Voir l'aide du jeu","",1],
+  ["Eau purificatrice","","Voir l'aide du jeu","",1],
+  ["Don des Havres","","Voir l'aide du jeu","",1],
+  ["Etalon de l'Eau","Water Summon","Grand Esprit de l'Eau contre plusieurs ennemis","top",1]]],
+  ["Art de l'Épée",[
+  ["Frappe fluide","","Attaque de base à l'épée","",1],
+  ["Tranché éreintant","","Baisse la Force d'un ennemi","",1],
+  ["Frappe blessante","","Voir l'aide du jeu","",1],
+  ["Rage des Elfes","","Plusieurs coups","",1],
+  ["Frappe de choc","","Retarde le tour de l'ennemi","",1],
+  ["Sangsue inspirée","","Voir l'aide du jeu","",1],
+  ["Frappe destinée","Destined Strike","Touche toujours, utile contre Sauron","boss",1],
+  ["Furie de Gil-galad","","Sa technique ultime à l'épée","top",1]]]]},
 {id:"ele",name:"Elegost",bg:"#33404f",em:"star",role:"Rôdeur Dúnedain · arc · contrôle du champ de bataille",
  lore:"Il cherche son compagnon nain et un bien volé par un orque. Précis mais fragile.",
  builds:{"Arc":[2,2,1.5,2,3.5]},
- prio:["<b>Examiner</b> : révèle les points faibles de l'ennemi, à utiliser sur chaque nouveau boss.","<b>Fléau des créatures</b> : sa meilleure arme contre ouargues, Guetteur et bêtes.","<b>Flèches Sommeil</b> : presque tout le bestiaire y est sensible.","<b>Tir Paralysant</b> pour bloquer la mêlée, indispensable contre les trolls d'assaut.","<b>Perce volonté</b> pour achever, <b>Tir visé</b> qui touche à coup sûr contre Sauron.","Passifs dans l'ordre : Mains de l'archer, Frénésie, Volée de sommeil, Volée handicapante, Sommeil prolongé."],
- tip:"Volée de sommeil + Flèches Sommeil blesse tous les ennemis, même ceux qui ne s'endorment pas.",
- trees:[["Art de l'arc",[
-  ["Tir aveuglant","Blinding Shot","Baisse la précision ennemie","",0],
+ prio:["<b>Examiner</b> (commande de combat) : révèle les points faibles de chaque nouveau boss.","<b>Fléau de créature</b> : sa meilleure arme contre ouargues, Guetteur et bêtes.","<b>Flèches sommeil</b> : presque tout le bestiaire y est sensible.","<b>Tir paralysant</b> pour bloquer la mêlée, indispensable contre les trolls d'assaut.","<b>Rafale de flèches</b> sur deux cibles, <b>Tir visé</b> qui touche à coup sûr contre Sauron.","<b>Perce volonté</b> puis <b>Perce Esprit</b> : baissent la défense d'Esprit, les sorts d'Idrial frappent plus fort."],
+ tip:"Tempête du nord, en fin d'arbre Rôdeur, foudroie tous les ennemis d'un coup.",
+ trees:[["Art de l'Arc",[
+  ["Fléau de créature","Creature Bane","Bonus contre les bêtes","top",1],
+  ["Rafale de flèches","Arrow Flurry","Touche deux ennemis","",1],
+  ["Tir aveuglant","Blinding Shot","Baisse la précision ennemie","",1],
+  ["Tir drainant","Draining Shot","Soigne Elegost","top",1],
+  ["Tir débilitant","Crippling Shot","Ralentit","top",1],
+  ["Perce bouclier","Shield Piercing","Baisse la défense de mêlée","",1],
+  ["Tir immobilisant","Pinning Shot","Empêche les contre-attaques","",1],
+  ["Tir précis","True Shot","Gros coup","",1]]],
+  ["Art de Rôdeur",[
   ["Tir visé","Aimed Shot","Touche toujours","top",1],
-  ["Tir drainant","Draining Shot","Soigne Elegost","top",0],
-  ["Fléau des créatures","Creature Bane","Bonus contre les bêtes","top",1],
-  ["Tir perce-bouclier","Shield Piercing","Baisse la défense de mêlée","",0],
-  ["Tir handicapant","Crippling Shot","Ralentit","top",0],
-  ["Tir clouant","Pinning Shot","Empêche les contre-attaques","",0],
-  ["Volée de flèches","Arrow Flurry","Touche deux ennemis","",0],
-  ["Perce volonté","Pierce Will","Attaque puissante","",1]]],
-  ["Art du rôdeur",[
-  ["Examiner","Examine","Montre PV et points faibles","top",1],
-  ["Flèches Sommeil","Arrows of Sleep","Endort une cible","top",1],
-  ["Grâce de feuille-des-rois","Kingsfoil Grace","Soin sur la durée","",0],
-  ["Flèche éclair","Flash Arrow","Aveugle tous les ennemis","",0],
-  ["Grâce d'athelas","Grace of Athelas","Régénération du groupe","",0],
-  ["Tempête du Nord","Northern Storm","Foudre sur la durée","",0],
-  ["Tir Paralysant","Paralyzing Shot","Bloque la mêlée","boss",1],
+  ["Perce Force","","Baisse la Force d'un ennemi","",1],
+  ["Perce volonté","Pierce Will","Baisse la Défense d'Esprit d'un ennemi","",1],
+  ["Flèches sommeil","Arrows of Sleep","Endort une cible","top",1],
+  ["Tir paralysant","Paralyzing Shot","Bloque la mêlée","boss",1],
+  ["Onguent d'Athelas","Kingsfoil Grace","Soin sur la durée","",1],
   ["Flèche maudite","Cursed Arrow","Affaiblit le tir ennemi","",1],
-  ["Éclats de flèches","Arrow Splinters","Bloque les tirs","",0],
-  ["Racines de Fangorn","Fangorn Roots","Immobilise","",0]]]]},
+  ["Flèche flash","Flash Arrow","Aveugle tous les ennemis","",1],
+  ["Brise flèches","Arrow Splinters","Bloque les tirs","",1],
+  ["Grâce de l'Athélas","Grace of Athelas","Régénération du groupe","",1],
+  ["Perce Esprit","Pierce Spirit","Voir l'aide du jeu","",1],
+  ["Tempête du nord","Northern Storm","Foudroie tous les ennemis","top",1],
+  ["Racines Fangorn","Fangorn Roots","Immobilise","",1]]]]},
 {id:"had",name:"Hadhod",bg:"#5a2a1e",em:"hammer",role:"Nain du clan de Fundin · hache et marteau · Terre et Feu",
  lore:"Ses ancêtres ont fui la Moria. Il frappe fort, mais sa Dextérité naturelle est basse.",
  builds:{"Guerrier":[3.5,1,2,1,3],"Esprit":[1,3.5,2,1.5,1]},
- prio:["<b>Bouclier de pierre</b> : à combiner avec la provocation de Berethor.","<b>Choc débilitant</b> : ralentit et fait perdre des tours aux boss.","<b>Colère de Durin</b> (2 coups et étourdit) et <b>Rage des Montagnes</b>.","<b>Endurance aux flammes</b> rend le groupe presque invulnérable aux chefs gobelins de la Moria.","<b>Fêle armure</b> pour ouvrir les ennemis en armure, puis <b>Châtiment</b> (toujours critique)."],
+ prio:["<b>Bouclier de pierre</b> : à combiner avec la provocation de Berethor.","<b>Choc débilitant</b> : ralentit et fait perdre des tours aux boss.","<b>Colère de Durin</b> (2 coups et étourdit) et <b>Rage montagnes</b>.","<b>Endurance flamme</b> rend le groupe presque invulnérable aux chefs gobelins de la Moria.","<b>Fêle armure</b> pour ouvrir les ennemis en armure, puis <b>Terrasser</b> (toujours critique)."],
  tip:"Sors le marteau contre les ennemis en armure lourde et contre Grima.",
- trees:[["Art de la hache",[
-  ["Fléau des gobelins","Goblin Bane","Bonus contre les gobelins","",0],
-  ["Blessure fendante","Cleaving Wound","Dégâts sur la durée","",0],
+ trees:[["Art de la Hache",[
+  ["Coupe de Nain","Dwarven Cleave","Attaque de base à la hache","",1],
+  ["Fléau des Gobelins","Goblin Bane","Bonus contre les gobelins","",1],
+  ["Hache enflammée","Cleaving Wound","Dégâts sur plusieurs tours","",1],
   ["Choc débilitant","Crippling Smash","Ralentit, redoutable contre les boss","boss",1],
-  ["Colère de Durin","Durin Wrath","2 coups et étourdit","top",1],
-  ["Berserk","Berserk","Baisse toutes les stats de la cible","",0],
   ["Fêle armure","Hew Armor","Baisse l'armure","",1],
-  ["Rage des Montagnes","Mountain Rage","2 coups","top",1],
-  ["Fente d'esprit","Spirit Cleave","Baisse la défense d'Esprit","",0],
-  ["Châtiment","Smite","Toujours critique","top",0],
-  ["Déchaînement de Durin","Rampage of Durin","4 coups","top",0]]],
-  ["Pouvoirs d'esprit",[
-  ["Taille-pierre","Stone Hewer","Attaque de Terre","",0],
-  ["Taille-montagne","Mountain Hewer","Terre, touche tous les ennemis","",0],
-  ["Furie de flammes","Flaming Fury","Attaque de Feu","",1],
-  ["Bouclier nain","Dwarven Shield","Blesse les attaquants","",0],
-  ["Flammes de ruine","Flames of Ruin","Feu sur la durée","",0],
+  ["Taille pierre","Stone Hewer","Attaque de Terre","",1],
+  ["Rage montagnes","Mountain Rage","2 coups","top",1],
+  ["Colère de Durin","Durin Wrath","2 coups et étourdit","top",1],
+  ["Contre-attaque","Counter Attack","Contre automatiquement","",1],
+  ["Berserk","Berserk","Baisse toutes les stats de la cible","",1],
+  ["Coupe d'Esprit","Spirit Cleave","Baisse la défense d'Esprit","",1],
+  ["Terrasser","Smite","Toujours critique (nom peu lisible sur la photo)","top",0],
+  ["Fougue de Durin","Rampage of Durin","4 coups","top",1],
+  ["Taille montagne","Mountain Hewer","Dégâts d'Esprit à tous les ennemis","",1]]],
+  ["Pouvoirs d'Esprit",[
   ["Bouclier de pierre","Stone Shield","Protège un allié","top",1],
-  ["Endurance aux flammes","Endure Flame","Réduit les dégâts de Feu","top",0],
-  ["Bouclier de la montagne","Mountain Shield","Protège le groupe","",0],
-  ["Bouclier dévastateur","Devastating Shield","Blesse les attaquants","",0],
-  ["Appel du dragon","Dragon Calling","Invocation de Feu","",0]]]]},
+  ["Furie de flammes","Flaming Fury","Attaque de Feu","",1],
+  ["Endurance flamme","Endure Flame","Réduit les dégâts de Feu au tour suivant","top",1],
+  ["Bouclier de force","","Voir l'aide du jeu","",1],
+  ["Bouclier montagne","Mountain Shield","Protège le groupe","",1],
+  ["Flammes de ruine","Flames of Ruin","Feu sur la durée","",1],
+  ["Bouclier de ravage","Devastating Shield","Blesse les attaquants","",1],
+  ["Appel Dragon","Dragon Calling","Invocation de Feu","",1]]]]},
 {id:"mor",name:"Morwen",bg:"#3c5a2a",em:"sun",role:"Guerrière du Penmark · double hache · voleuse",
  lore:"Elle arrive avec un équipement de base et 58 points à répartir. Ne la jette pas tout de suite en première ligne.",
  builds:{"Double hache":[3,0.5,3,2.5,2]},
@@ -407,36 +426,36 @@ const CHAPS=["Eregion","Ouest de la Moria","Est de la Moria","Gorges de l'Emnet"
 const FOES=[
  ["Archers orques",0,"","",[],[],[],"Peu de PV : à abattre en premier. La Furie de Bruinen d'Idrial les tue d'un coup."],
  ["Chef de clan orque",0,"","",[],[],[],"Sa Nuée de corbeaux est l'attaque la plus dangereuse du groupe : cible prioritaire."],
- ["Ouargues affamés",0,"","",["Fléau des créatures"],[],[],"Fléau des créatures d'Elegost."],
+ ["Ouargues affamés",0,"","",["Fléau de créature"],[],[],"Fléau de créature d'Elegost."],
  ["Troll des cavernes",0,"","",["Perçant"],[],[],"Berethor le provoque pendant que Hadhod pose Bouclier de pierre."],
- ["Guetteur de l'Eau",0,"boss","",["Feu"],["Eau"],["Sommeil","Entrave mêlée"],"Les attaques au corps à corps ne l'atteignent pas : Elegost (Fléau des créatures) et les sorts d'Idrial font le travail, Furie de flammes de Hadhod en appui. Récompense : Pierre d'Habile Artisan. Au 2e combat, Hâte des elfes sur Elegost."],
- ["Ouargues albinos",1,"","",["Eau","Fléau des créatures"],[],[],"Idrial est la reine de ce chapitre."],
- ["Chef de clan Gobelins Moria",1,"boss","",[],["Feu"],["Sommeil","Feu"],"Se soigne souvent et esquive beaucoup. Ses attaques sont de Feu : Endurance aux flammes de Hadhod. Ne lui lance pas de Feu, ça le soigne. Tue-le avant ses acolytes."],
+ ["Guetteur de l'Eau",0,"boss","",["Feu"],["Eau"],["Sommeil","Entrave mêlée"],"Les attaques au corps à corps ne l'atteignent pas : Elegost (Fléau de créature) et les sorts d'Idrial font le travail, Furie de flammes de Hadhod en appui. Récompense : Pierre d'Habile Artisan. Au 2e combat, Hâte des Elfes sur Elegost."],
+ ["Ouargues albinos",1,"","",["Eau","Fléau de créature"],[],[],"Idrial est la reine de ce chapitre."],
+ ["Chef de clan Gobelins Moria",1,"boss","",[],["Feu"],["Sommeil","Feu"],"Se soigne souvent et esquive beaucoup. Ses attaques sont de Feu : Endurance flamme de Hadhod. Ne lui lance pas de Feu, ça le soigne. Tue-le avant ses acolytes."],
  ["Tambour Gobelin de la Moria",2,"boss","",[],[],["Racines","Sommeil","Entraves"],"Force compagnie tout de suite, puis rafale de dégâts."],
  ["Chef de clan gobelin",2,"","",["Perçant"],[],[],"À tuer vite, il soigne ses alliés."],
- ["Chef troll des cavernes",2,"","",[],[],[],"Sorts de zone. Sommeil, paralysie, Choc débilitant ou Frappe étourdissante."],
- ["Balrog",2,"boss","",["Eau","Lumière"],["Feu (absorbe)"],["Étourdissement","Racines","Sommeil","Entraves"],"Éclair des Valar de Gandalf fait plus de 5 000 par coup. Avant : protection contre l'Ombre, Hâte des elfes sur Gandalf, Meneur. Tir aveuglant d'Elegost, Furie de Bruinen d'Idrial, Choc débilitant de Hadhod lui fait perdre des tours. Récompense : Pierre de Vile Ombre."],
+ ["Chef troll des cavernes",2,"","",[],[],[],"Sorts de zone. Sommeil, paralysie, Choc débilitant ou Frappe de choc."],
+ ["Balrog",2,"boss","",["Eau","Lumière"],["Feu (absorbe)"],["Étourdissement","Racines","Sommeil","Entraves"],"Éclair des Valar de Gandalf fait plus de 5 000 par coup. Avant : protection contre l'Ombre, Hâte des Elfes sur Gandalf, Meneur. Tir aveuglant d'Elegost, Furie de Bruinen d'Idrial, Choc débilitant de Hadhod lui fait perdre des tours. Récompense : Pierre de Vile Ombre."],
  ["Uruk-hai éclaireurs",3,"","",["Tranchant","Ombre"],[],[],"Le capitaine à l'arbalète est la vraie menace : abats-le en premier."],
  ["Orques en armure",3,"","",["Écrasant"],[],[],"Le marteau de Hadhod."],
  ["Grand Ouargue Dominant",3,"boss","",[],["Feu","Eau","Écrasant","Tranchant"],["Étourdissement","Racines","Sommeil"],"Choc débilitant de Hadhod pour le ralentir, puis Rage Citadelle et Perce volonté. Bouclier de pierre avec la provocation."],
  ["Capitaine Nazgûl",3,"","",[],[],["Racines","Sommeil","Entraves"],"Coups faibles : combat long mais gagnable."],
  ["Grima Langue de Serpent",4,"boss","",[],["Tranchant"],[],"Empoisonne-le tôt et garde tout le monde au-dessus de 1 000 PV, son Parler Noir peut tuer. Hadhod au marteau. Vole-lui sa hache avec Morwen. Récompense : Pierre de Pure Lumière."],
- ["Sharku, capitaine des chevaucheurs",4,"boss","",["Eau","Écrasant"],[],[],"Fléau des Ouargues ou Rage de Vierge sur les subalternes, puis Rage des Montagnes, Colère d'Ecthelion, Coup enragé. Purification annule ses paralysies."],
- ["Berserkers Uruk-hai",5,"","",[],[],[],"Rapides et brutaux, ils étourdissent : Tenez bon, Dernier Souffle, Aura des Valar. Les échelles derrière eux ont beaucoup de PV."],
- ["Capitaine Troll d'Assaut",5,"boss","",[],[],["Sommeil"],"Aura des Valar et Présent de Galadriel, puis Force compagnie, Colère d'Ecthelion. Tir Paralysant d'Elegost, il ne s'endort pas. Poison de Morwen."],
+ ["Sharku, capitaine des chevaucheurs",4,"boss","",["Eau","Écrasant"],[],[],"Fléau des Ouargues ou Rage de Vierge sur les subalternes, puis Rage montagnes, Colère d'Ecthelion, Coup enragé. Purification annule ses paralysies."],
+ ["Berserkers Uruk-hai",5,"","",[],[],[],"Rapides et brutaux, ils étourdissent : Tenez bon, Dernier souffle, Aura des Valar. Les échelles derrière eux ont beaucoup de PV."],
+ ["Capitaine Troll d'Assaut",5,"boss","",[],[],["Sommeil"],"Aura des Valar et Présent Galadriel, puis Force compagnie, Colère d'Ecthelion. Tir paralysant d'Elegost, il ne s'endort pas. Poison de Morwen."],
  ["Sapeurs Uruk-hai",5,"","",[],[],[],"Kamikazes : leur bombe dépasse 4 000 dégâts. Lents, tue-les avant qu'ils arrivent."],
- ["Bataille finale du Gouffre",5,"boss","",[],[],[],"3 Berserkers et un troll avec renforts. Tenez bon, Compagnie Valar, attaques en mode Parfait. Si tu bloques, fais monter le Meneur de Berethor jusqu'à Dernier Souffle."],
+ ["Bataille finale du Gouffre",5,"boss","",[],[],[],"3 Berserkers et un troll avec renforts. Tenez bon, Compagnie Valar, attaques en mode Parfait. Si tu bloques, fais monter le Meneur de Berethor jusqu'à Dernier souffle."],
  ["Gothmog, chef de l'armée des Orques",6,"boss","",["Feu","Lumière"],["Écrasant"],["Étourdissement","Racines","Sommeil","Entraves","Lenteur"],"Volée capitaine de Faramir sur les archers, Elegost et Idrial à distance, puis Colère d'Ecthelion. 2e combat : Craque Armure et Rage de Rohirrim d'Eaoden, dissipe les Miroirs du Mordor."],
  ["Archers orques du Mordor",6,"","",[],[],[],"Leur tir bloque la mêlée : en premier."],
  ["Capitaine orque du Mordor",6,"","",[],[],[],"Son Miroir du Mordor renvoie la mêlée : Dissipation d'Eaoden."],
- ["Capitaine Nazgûl Féroce Ailé",6,"boss","",[],[],[],"Double attaque et Colère d'Ecthelion de Berethor, puis Rage des Montagnes de Hadhod. Il sème la Peur : Purification."],
+ ["Capitaine Nazgûl Féroce Ailé",6,"boss","",[],[],[],"Double attaque et Colère d'Ecthelion de Berethor, puis Rage montagnes de Hadhod. Il sème la Peur : Purification."],
  ["Roi-Sorcier (Osgiliath)",6,"boss","",[],[],[],"Intouchable jusqu'à un événement du scénario. Ensuite : Hâte sur Berethor, Aura des Valar sur Idrial, Colère d'Ecthelion. Berethor est immunisé à la peur."],
  ["Vétérans orientaux",7,"","",[],[],[],"Endorment le groupe et posent des Boucliers noirs : en premier, ou Dissipation."],
  ["Capitaine Nazgûl Féroce Ailé (Minas Tirith)",7,"","",[],[],[],"Attaques handicapantes pour l'empêcher d'agir. Morwen peut lui voler une hache."],
  ["Roi-Sorcier d'Angmar",7,"boss","",["Lumière","Écrasant","Perçant","Entrave d'Esprit"],["Ombre"],[],"Hâte sur Gandalf, Éclair des Valar, Double Attaque et Colère d'Ecthelion de Berethor."],
  ["Mûmakil d'Harad",8,"","",["Perçant"],[],["Beaucoup d'effets"],"Peu de dégâts mais énormément de PV. Colère d'Ecthelion, Furie du Gondor, Colère d'Edoras, Colère de Durin. Tenez bon contre leur Piétinement qui étourdit."],
  ["Roi-Sorcier (Pelennor)",8,"boss","",["Lumière","Écrasant","Perçant","Entrave d'Esprit"],["Ombre"],[],"Contre-attaque sans cesse et esquive. Son Dévorer la chair le soigne : Silence du mal d'Eaoden. Aura des Valar tôt, Purification contre la peur, Compagnie Valar. Vol d'objet de Morwen."],
- ["Sauron, Seigneur des Ténèbres",8,"boss","",["Entrave d'Esprit"],[],["Presque tout"],"N'esquive jamais. Aura des Valar sur tout le monde, Dernier Souffle. Furie du Gondor en Double Attaque, Eaoden en 3e attaquant, Tir visé d'Elegost. Ses attaques immobilisent ou bloquent la magie."]
+ ["Sauron, Seigneur des Ténèbres",8,"boss","",["Entrave d'Esprit"],[],["Presque tout"],"N'esquive jamais. Aura des Valar sur tout le monde, Dernier souffle. Furie du Gondor en Double Attaque, Eaoden en 3e attaquant, Tir visé d'Elegost. Ses attaques immobilisent ou bloquent la magie."]
 ];
 
 const GEAR=[
@@ -528,25 +547,41 @@ function renderShields(){
 }
 /* Ordre conseillé des savoirs : [arbre, compétence, pourquoi] */
 const NEXT={
- ber:[[1,0,"Renforce toute la ligne de front dès le début."],[0,3,"Première attaque multiple, à utiliser tout le temps."],[0,4,"Son attaque principale pour la suite du jeu."],[1,3,"Fait passer la bataille finale du Gouffre de Helm."],[1,2,"Contre les Berserkers et les Mûmakil qui étourdissent."],[0,7,"Pour les vagues d'Uruk-hai du Rohan."],[0,2,"Baisse l'armure des gros ennemis."],[1,6,"Immunité à la peur contre les Nazgûl."],[1,5,"Remplit plus vite le mode Parfait."],[0,8,"5 coups, idéale avec Double Attaque."]],
- idr:[[0,1,"Touche toujours, tue les archers d'un coup."],[0,0,"Premier soin."],[1,0,"Elle est la plus fragile du groupe."],[0,2,"À lancer sur ton meilleur frappeur."],[0,4,"Annule peur, paralysie et poison."],[0,6,"Gros soin pour les boss."],[0,5,"Résurrection."],[0,7,"Résurrection automatique, vitale contre Sauron."],[1,2,"Deux actions d'Esprit en plus."]],
- ele:[[1,0,"Révèle les points faibles de chaque boss."],[0,3,"Sa meilleure arme contre ouargues et bêtes."],[1,1,"Presque tout le bestiaire s'endort."],[0,2,"Il se soigne seul."],[1,6,"Bloque la mêlée des trolls d'assaut."],[0,5,"Ralentit les ennemis dangereux."],[0,8,"Pour achever."],[0,1,"Touche à coup sûr, utile contre Sauron."]],
- had:[[1,5,"À combiner avec la provocation de Berethor."],[0,2,"Fait perdre des tours aux boss."],[1,6,"Contre les chefs gobelins de la Moria."],[0,3,"2 coups et étourdit."],[0,5,"Ouvre les ennemis en armure."],[0,6,"2 coups puissants."],[0,8,"Toujours critique."],[0,9,"4 coups pour les boss."]],
- mor:[[0,1,"Dégâts sur la durée, sans contre-attaque."],[1,0,"Vole les meilleures armes aux boss."],[0,2,"Poison qui s'aggrave."],[0,5,"Contre les chevaucheurs de Sharku."],[1,5,"Pour durer malgré sa fragilité."],[1,2,"Prive les boss de PA."],[0,6,"4 coups."],[0,7,"6 coups."]],
- eao:[[0,0,"Ignore l'armure, à répéter."],[1,0,"Recharge les PV des autres."],[1,1,"Contre les Miroirs du Mordor et les Boucliers noirs."],[0,3,"3 coups."],[1,4,"Gros dégâts, doublés avec Frénésie."],[1,3,"Recharge les PA des autres."],[1,5,"Empêche le Roi-Sorcier de se soigner au Pelennor."],[0,4,"5 coups pour les boss."]]
+ ber:[["Force compagnie","Renforce toute la ligne de front."],["Rage Citadelle","Première attaque multiple, à utiliser tout le temps."],["Colère d'Ecthelion","Son attaque principale pour la suite du jeu."],["Communauté pure","Rend des PA à tout le groupe à chaque tour."],["Dernier souffle","Fait passer la bataille finale du Gouffre de Helm."],["Tenez bon","Contre les Berserkers et les Mûmakil qui étourdissent."],["Fléau des Ourouk","Pour les vagues d'Uruk-hai du Rohan."],["Bouclier courage","Immunité à la peur contre les Nazgûl."],["Capitaine inspiré","Toutes les actions du groupe coûtent moins cher."],["Furie du Gondor","5 coups, idéale avec Double Attaque."]],
+ idr:[["Furie de Bruinen","Touche toujours, tue les archers d'un coup."],["Présent d'Elrond","Premier soin."],["Hâte des Elfes","À lancer sur ton meilleur frappeur."],["Présent Galadriel","Gros soin pour les boss."],["Purification","Annule peur, paralysie et poison."],["Pouvoir des Valar","Résurrection."],["Aura des Valar","Résurrection automatique, vitale contre Sauron."],["Etalon de l'Eau","Attaque d'Eau sur plusieurs ennemis."]],
+ ele:[["Fléau de créature","Sa meilleure arme contre ouargues et bêtes."],["Flèches sommeil","Presque tout le bestiaire s'endort."],["Tir drainant","Il se soigne seul."],["Tir paralysant","Bloque la mêlée des trolls d'assaut."],["Rafale de flèches","Touche deux ennemis."],["Perce volonté","Baisse la défense d'Esprit : les sorts d'Idrial frappent plus fort."],["Tir débilitant","Ralentit les ennemis dangereux."],["Tempête du nord","Foudroie tous les ennemis."]],
+ had:[["Bouclier de pierre","À combiner avec la provocation de Berethor."],["Choc débilitant","Fait perdre des tours aux boss."],["Endurance flamme","Contre les chefs gobelins de la Moria."],["Colère de Durin","2 coups et étourdit."],["Fêle armure","Ouvre les ennemis en armure."],["Rage montagnes","2 coups puissants."],["Terrasser","Toujours critique."],["Fougue de Durin","4 coups pour les boss."]],
+ mor:[["Blessures jumelles","Dégâts sur la durée, sans contre-attaque."],["Vol d'objet","Vole les meilleures armes aux boss."],["Blessures empoisonnées","Poison qui s'aggrave."],["Fléau des Ouargues","Contre les chevaucheurs de Sharku."],["Vol de santé","Pour durer malgré sa fragilité."],["Vol d'action","Prive les boss de PA."],["Colère de Penmark","4 coups."],["Furie des Rohirrim","6 coups."]],
+ eao:[["Craque Armure","Ignore l'armure, à répéter."],["Transfert de santé","Recharge les PV des autres."],["Dissipation","Contre les Miroirs du Mordor et les Boucliers noirs."],["Colère d'Edoras","3 coups."],["Drain de santé","Gros dégâts, doublés avec Frénésie."],["Transfert d'esprit","Recharge les PA des autres."],["Silence du mal","Empêche le Roi-Sorcier de se soigner au Pelennor."],["Furie du Gouffre","5 coups pour les boss."]]
 };
-/* Savoirs clés pour la compagnie : [perso, arbre, compétence, pourquoi] */
+/* Savoirs clés pour la compagnie : [perso, savoir, pourquoi] */
 const TEAMKEY=[
- ["ber",1,3,"sans lui, la bataille finale du Gouffre de Helm est très dure"],
- ["idr",0,4,"peur et paralysies (Sharku, Roi-Sorcier) coûtent cher sans elle"],
- ["idr",0,7,"indispensable contre Sauron"],
- ["ber",1,2,"les Berserkers et les Mûmakil étourdissent"],
- ["had",1,6,"les chefs gobelins de la Moria frappent par le Feu"],
- ["mor",1,0,"les boss portent les meilleures armes du jeu"],
- ["eao",1,5,"le Roi-Sorcier se soigne au Pelennor"]
+ ["ber","Dernier souffle","sans lui, la bataille finale du Gouffre de Helm est très dure"],
+ ["idr","Purification","peur et paralysies (Sharku, Roi-Sorcier) coûtent cher sans elle"],
+ ["idr","Aura des Valar","indispensable contre Sauron"],
+ ["ber","Tenez bon","les Berserkers et les Mûmakil étourdissent"],
+ ["had","Endurance flamme","les chefs gobelins de la Moria frappent par le Feu"],
+ ["mor","Vol d'objet","les boss portent les meilleures armes du jeu"],
+ ["eao","Silence du mal","le Roi-Sorcier se soigne au Pelennor"]
 ];
-const skillOf=(h,t,i)=>h.trees[t][1][i];
-const known=(id,t,i)=>!!S.done[id+t+"-"+i];
+const findSkill=(h,name)=>{for(const t of h.trees)for(const s of t[1])if(s[0]===name)return [s,t[0]];return null;};
+const kOf=(id,name)=>id+":"+name;
+const known=(id,name)=>!!S.done[kOf(id,name)];
+/* Migration : anciennes cases (par numéro) vers les noms, puis savoirs vus sur les captures du jeu */
+if(S.ver!==3){
+  const old=S.done||{}, nd={};
+  for(const h of HEROES){ if(h.id!=="mor"&&h.id!=="eao") continue;
+    h.trees.forEach((t,ti)=>t[1].forEach((sk,si)=>{ if(old[h.id+ti+"-"+si]) nd[kOf(h.id,sk[0])]=1; })); }
+  const SEEN={ber:["Force compagnie","Compagnie Valar","Frappe gardienne","Fléau des Orques","Frappe brisante"],
+    idr:["Présent d'Elrond","Furie de Bruinen","Hâte des Elfes","Frappe fluide"],
+    had:["Bouclier de pierre","Furie de flammes","Coupe de Nain","Fléau des Gobelins"],
+    ele:["Tir visé","Perce Force","Fléau de créature"]};
+  for(const id in SEEN) SEEN[id].forEach(n=>nd[kOf(id,n)]=1);
+  const LV={ber:10,idr:9,had:9,ele:9};
+  for(const id in LV){ const d=S.stats[id]; if(!d||!d.touched){ S.stats[id]=Object.assign(d||{pts:0,v:[10,10,10,10,10]},{lvl:LV[id],pts:0,touched:1}); } }
+  S.done=nd; S.ver=3;
+  try{localStorage.setItem("ta2",JSON.stringify(S));}catch(e){}
+}
 if(typeof S.ppl!=="number") S.ppl=2;
 
 function heroData(h){
@@ -616,7 +651,7 @@ function levelDown(d){
 }
 function renderOrdre(){
   const h=H(), d=heroData(h);
-  const todo=NEXT[h.id].filter(x=>!known(h.id,x[0],x[1])).slice(0,3);
+  const todo=NEXT[h.id].filter(x=>findSkill(h,x[0])&&!known(h.id,x[0])).slice(0,3);
   /* Compagnie : seulement les persos dont les stats ont été saisies */
   const team=HEROES.filter(x=>S.stats[x.id]&&S.stats[x.id].touched);
   const alerts=[];
@@ -627,12 +662,12 @@ function renderOrdre(){
       if(maxL-s.lvl>=5) alerts.push(`<b>${x.name}</b> a ${maxL-s.lvl} niveaux de retard : prends-le comme chef et fais-le combattre, un compagnon qui ne se bat pas gagne moitié moins d'XP.`.replace("prends-le","prends-"+(x.id==="idr"||x.id==="mor"?"la":"le")).replace("fais-le","fais-"+(x.id==="idr"||x.id==="mor"?"la":"le")));
     });
     TEAMKEY.forEach(k=>{const x=HEROES.find(y=>y.id===k[0]);
-      if(team.includes(x)&&!known(k[0],k[1],k[2])) alerts.push(`Personne n'a <b>${skillOf(x,k[1],k[2])[0]}</b> (${x.name}) : ${k[3]}.`);
+      if(team.includes(x)&&!known(k[0],k[1])) alerts.push(`Personne n'a <b>${k[1]}</b> (${x.name}) : ${k[2]}.`);
     });
   }
   $("#p-ordre").innerHTML=`<div class="card">
     <h3 class="ch">À apprendre ensuite · ${h.name}, niv. ${d.lvl}</h3>
-    ${todo.length?todo.map(x=>{const s=skillOf(h,x[0],x[1]);return `<div class="nx"><div><div class="n">${s[0]}${s[4]?'':'<span class="tr"> ≈</span>'}</div><div class="d">${x[2]} <span class="en">· ${h.trees[x[0]][0]}</span></div></div><button class="chip" data-learn="${x[0]}-${x[1]}">Appris</button></div>`}).join("")
+    ${todo.length?todo.map(x=>{const [sk,tn]=findSkill(h,x[0]);return `<div class="nx"><div><div class="n">${sk[0]}${sk[4]?'':'<span class="tr"> ≈</span>'}</div><div class="d">${x[1]} <span class="en">· ${tn}</span></div></div><button class="chip" data-learn="${esc(sk[0])}">Appris</button></div>`}).join("")
       :`<p class="d" style="margin:4px 0">Toutes les compétences prioritaires sont apprises. Complète les autres dans Savoirs.</p>`}
   </div>
   <div class="card">
@@ -647,12 +682,12 @@ function renderOrdre(){
 let curTree=0;
 function renderSavoirs(){
   const h=H(); if(curTree>=h.trees.length) curTree=0;
-  let ok=0,tot=0; h.trees.forEach((t,ti)=>t[1].forEach((s,si)=>{tot++; if(S.done[h.id+ti+"-"+si]) ok++;}));
+  let ok=0,tot=0; h.trees.forEach(t=>t[1].forEach(sk=>{tot++; if(known(h.id,sk[0])) ok++;}));
   const t=h.trees[curTree];
   $("#p-savoirs").innerHTML=`<div class="chips">${h.trees.map((x,i)=>`<button class="chip ${i===curTree?'on':''}" data-t="${i}">${x[0]}</button>`).join("")}</div>
   <div class="card">
     <div class="progress"><span>${ok} sur ${tot} appris</span><div class="bar"><i style="width:${tot?ok/tot*100:0}%;background:var(--good)"></i></div></div>
-    <div style="margin-top:4px">${t[1].map((s,si)=>{const k=h.id+curTree+"-"+si;return `<label class="sk"><input type="checkbox" data-k="${k}" ${S.done[k]?'checked':''}><div><div class="n">${s[0]}${s[4]?'':'<span class="tr"> ≈</span>'}${s[3]?TAG[s[3]]:''}</div><div class="d">${s[2]} <span class="en">· ${s[1]}</span></div></div></label>`}).join("")}</div>
+    <div style="margin-top:4px">${t[1].map((s,si)=>{const k=kOf(h.id,s[0]);return `<label class="sk"><input type="checkbox" data-k="${esc(k)}" ${S.done[k]?'checked':''}><div><div class="n">${s[0]}${s[4]?'':'<span class="tr"> ≈</span>'}${s[3]?TAG[s[3]]:''}</div><div class="d">${s[2]}${s[1]?` <span class="en">· ${s[1]}</span>`:''}</div></div></label>`}).join("")}</div>
   </div>`;
 }
 function renderTeam(){renderShields();renderStats();renderOrdre();renderSavoirs();}
@@ -681,7 +716,7 @@ $("#p-stats").addEventListener("click",e=>{
 $("#p-stats").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;const d=heroData(H()),v=clampV(f,parseInt(e.target.value,10)||0);d.touched=1;
   if(f==="lvl")d.lvl=v; else if(f==="pts")d.pts=v; else d.v[+f.slice(1)]=v; save(); renderStats();});
 $("#p-stats").addEventListener("focusin",e=>{if(e.target.dataset.f)e.target.select();});
-$("#p-ordre").addEventListener("click",e=>{const b=e.target.closest("[data-learn]");if(!b)return;S.done[S.hero+b.dataset.learn]=1;save();renderOrdre();renderSavoirs();});
+$("#p-ordre").addEventListener("click",e=>{const b=e.target.closest("[data-learn]");if(!b)return;S.done[kOf(S.hero,b.dataset.learn)]=1;save();renderOrdre();renderSavoirs();});
 $("#p-savoirs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;curTree=+b.dataset.t;renderSavoirs();});
 $("#p-savoirs").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)S.done[k]=1;else delete S.done[k];save();renderSavoirs();renderOrdre();});
 
