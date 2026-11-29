@@ -179,6 +179,42 @@ details.more summary::-webkit-details-marker{display:none}
 details.more summary::after{content:"+";color:var(--gold)}
 details.more[open] summary::after{content:"−"}
 details.more[open] summary{margin-bottom:6px}
+h1{white-space:nowrap;font-size:17px}
+.chapsel{margin-left:auto;text-overflow:ellipsis;max-width:44vw !important;border:1px solid var(--line);background:var(--page);border-radius:10px;min-height:38px;padding:0 6px;font:500 13.5px "Alegreya Sans";max-width:46vw}
+:root{--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+.sheet-bg{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity 200ms ease}
+.sheet-bg.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:640px;margin:0 auto;background:var(--page);border-radius:16px 16px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform 260ms var(--ease-drawer);box-shadow:0 -8px 30px rgba(0,0,0,.35);max-height:92dvh;overflow:auto}
+.sheet:not(.open){visibility:hidden;transition:transform 220ms var(--ease-drawer),visibility 0s 220ms}
+.sheet.open{transform:none}
+.sheet .st{grid-template-columns:104px minmax(0,1fr) 124px}
+.est{font:12px "Alegreya Sans";color:var(--blue)}
+.btn.ghost{background:var(--goldbg);color:var(--ink);width:100%;margin-top:6px}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) 116px auto 52px;gap:6px;align-items:center}
+.prog select{width:100%;max-width:none}
+.prog .ny{width:52px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:center;font:700 16px "Alegreya Sans";font-variant-numeric:tabular-nums}
+.slash{font:700 16px "Alegreya Sans";color:var(--mute)}
+.hint{font:13.5px/1.35 "Alegreya Sans";color:var(--mute);margin:6px 0 0}
+.hint b{color:var(--rub)}
+.ready{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.ready:first-of-type{border-top:0}
+.score{font:700 13px "Alegreya Sans";font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:7px;background:var(--goldbg);color:var(--gold);white-space:nowrap}
+.score.ok{background:var(--goodbg);color:var(--good)}
+.prep{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.prep h4{margin:0 0 4px;font:700 13.5px "Alegreya Sans";color:var(--rub)}
+.prep ul{list-style:none;margin:0;padding:0;font:14px/1.35 "Alegreya Sans"}
+.prep li{padding:2px 0}
+.prep .y{color:var(--good);font-weight:700}
+.prep .no{color:var(--mute)}
+.gear{grid-template-columns:28px 72px 1fr}
+.gear input,.mini input{appearance:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--gold);border-radius:6px;display:grid;place-items:center;background:var(--bg);cursor:pointer}
+.gear input:checked,.mini input:checked{background:var(--good);border-color:var(--good)}
+.gear input:checked::after,.mini input:checked::after{content:"✓";color:var(--page);font:700 14px "Alegreya Sans"}
+.gear.got .it{color:var(--mute);text-decoration:line-through}
+.mini{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.25}
+.mini:first-of-type{border-top:0}
+.code{width:100%;min-height:74px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:12px/1.3 ui-monospace,monospace;padding:8px;resize:vertical;margin-top:6px}
+.row-btn{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -186,6 +222,7 @@ details.more[open] summary{margin-bottom:6px}
 <header>
   <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="var(--gold)" stroke-width="3.5"/><circle cx="15" cy="15" r="11" fill="none" stroke="var(--rub)" stroke-width=".8" stroke-dasharray="1.5 2.2"/></svg>
   <h1>Guide du Tiers Âge</h1>
+  <select class="chapsel" id="curChap" aria-label="Chapitre en cours"></select>
 </header>
 
 <main>
@@ -231,6 +268,13 @@ details.more[open] summary{margin-bottom:6px}
   </section>
 </main>
 
+<div class="sheet-bg" id="lvBg"></div>
+<div class="sheet" id="lvSheet" role="dialog" aria-modal="true" aria-labelledby="lvTitle" aria-hidden="true">
+  <h3 class="ch" id="lvTitle">Niveau gagné</h3>
+  <p class="hint" style="margin:0 0 6px">Recopie les stats que le jeu affiche maintenant, avant de placer tes points. L'appli en déduit la vraie hausse du jeu.</p>
+  <div id="lvFields"></div>
+  <div class="row2" style="margin-top:6px"><button class="btn ghost" id="lvCancel">Annuler</button><button class="btn main" id="lvOk">Valider</button></div>
+</div>
 <nav id="nav">
   <button class="on" data-v="team"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>Compagnie</button>
   <button data-v="foes"><svg viewBox="0 0 24 24"><path d="M12 3c-4 0-7 3-7 7 0 2 1 4 3 5v3h8v-3c2-1 3-3 3-5 0-4-3-7-7-7z"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/><path d="M10 18v3M14 18v3"/></svg>Ennemis</button>
@@ -509,6 +553,7 @@ const GEAR=[
  [0,"Berethor","Anneau de protection de Lothlorien 3A","Cul-de-sac après la sauvegarde",1],
  [0,"Groupe","Pierre d'Habile Artisan","Guetteur de l'Eau",1],
  [0,"Groupe","Pierres d'Action et de Santé brisées","Sur le chemin",1],
+ [0,"Groupe","Carte d'Elrond","Objet de quête, rapporte de l'expérience",1],
  [1,"Hadhod","Haubert nain en velours et Tabard de Nain en velours","Sarcophage, une fois les 7 runes trouvées",1],
  [1,"Hadhod","Avant-bras de Nain en cuir bouilli","2e Guetteur",1],
  [1,"Berethor","Casque de Garde de la Citadelle en acier","",1],
@@ -658,7 +703,7 @@ function renderStats(){
   $("#p-stats").innerHTML=`<div class="card">
     ${builds.length>1?`<div class="builds">${builds.map(b=>`<button class="chip ${b===S.build[h.id]?'on':''}" data-b="${b}">Voie ${b}</button>`).join("")}</div>`:""}
     <div class="row2">
-      <div class="field"><label for="lvl">Niveau <span class="tr">(+ donne ${S.ppl} pts)</span></label><div class="stepper"><button data-s="lvl" data-d="-1" aria-label="Niveau moins">−</button><input id="lvl" inputmode="numeric" data-f="lvl" value="${d.lvl}"><button data-s="lvl" data-d="1" aria-label="Niveau plus">+</button></div></div>
+      <div class="field"><label for="lvl">Niveau <span class="tr">(+ : niveau gagné)</span></label><div class="stepper"><button data-s="lvl" data-d="-1" aria-label="Niveau moins">−</button><input id="lvl" inputmode="numeric" data-f="lvl" value="${d.lvl}"><button data-s="lvl" data-d="1" aria-label="Niveau plus">+</button></div></div>
       <div class="field"><label for="pts">Points à placer</label><div class="stepper ${n?'due':''}"><button data-s="pts" data-d="-1" aria-label="Moins">−</button><input id="pts" inputmode="numeric" data-f="pts" value="${d.pts}"><button data-s="pts" data-d="1" aria-label="Plus">+</button></div></div>
     </div>
     <div style="margin-top:4px">${STATS.map((s,i)=>`
@@ -671,30 +716,67 @@ function renderStats(){
     <div class="legendline"><b></b>part visée, voie ${esc(S.build[h.id])}</div>
     <div class="verdict ${n?'':'calm'}" aria-live="polite">
       ${n?`<div class="k">${pts(n)} à placer. Conseil :</div><div class="big">${parts.join(" · ")}</div>
-        <p>${d.auto&&d.auto.some(x=>x)?'Le jeu a déjà monté des stats (≈ estimation) : si une valeur diffère, tape la vraie dans la case : l\'appli apprend et visera plus juste au prochain niveau. ':''}Touche + pour poser un point, le compteur baisse tout seul.</p>`
+        <p>Touche + sur une stat pour poser un point : le compteur baisse tout seul. − annule un point posé.</p>`
        :`<div class="k">${posed?`Niveau ${d.lvl} : tout est placé.`:`Rien à placer.`} Au prochain niveau :</div><div class="big">${parts.join(" · ")}</div>
-        <p>Monte le niveau avec + : la hausse naturelle (≈) et les ${S.ppl} points arrivent tout seuls. Taper une valeur dans une case la corrige sans toucher aux points.</p>`}
+        <p>Au prochain niveau, touche le bouton ci-dessous et recopie les stats du jeu. Taper une valeur dans une case la corrige sans toucher aux points.</p>`}
     </div>
-    ${n?`<button class="btn main" id="apply">Placer comme conseillé</button>`:`<button class="btn main" id="lvlup">Passer au niveau ${Math.min(99,d.lvl+1)} · +${S.ppl} points</button>`}
+    ${n?`<button class="btn main" id="apply">Placer comme conseillé</button>`:`<button class="btn main" id="lvlup">J'ai gagné un niveau (${Math.min(99,d.lvl+1)})</button>`}
   </div>`;
 }
 /* Hausse naturelle par niveau (stats du niveau 1 au niveau 99, hors points placés).
    Berethor, Idrial, Hadhod : d'après les fiches du wiki du jeu. Autres : estimation moyenne. */
 const GROW={ber:[.88,.93,.71,.67,.65],idr:[.51,.87,.45,.87,.88],had:[.69,.44,1.14,.4,.62]};
 const GROW_DEF=[.7,.7,.7,.7,.7];
-function levelUp(d){
-  if(d.lvl>=99) return;
-  const g=(S.rate&&S.rate[S.hero])||GROW[S.hero]||GROW_DEF; if(!d.acc) d.acc=[.5,.5,.5,.5,.5];
-  d.auto=[0,0,0,0,0];
-  for(let i=0;i<5;i++){ d.acc[i]+=g[i]; const inc=Math.floor(d.acc[i]+1e-9); d.acc[i]-=inc; d.v[i]+=inc; d.auto[i]=inc; }
-  d.lvl++; d.pts+=S.ppl; d.placed=[0,0,0,0,0]; d.touched=1; d.lvlUpAt=d.lvl;
+/* Hausse par niveau : moyenne entre l'estimation de départ et les hausses réellement observées */
+function rateOf(id){
+  const prior=GROW[id]||GROW_DEF, g=(S.grow||{})[id];
+  if(!g||!g.n) return prior;
+  return prior.map((p,i)=>(p+g.sum[i])/(1+g.n));
 }
 function levelDown(d){
   if(d.lvl<=1) return;
   if(d.auto) d.v=d.v.map((x,i)=>Math.max(0,x-d.auto[i]-d.placed[i]));
   d.auto=[0,0,0,0,0]; d.placed=[0,0,0,0,0];
-  d.lvl--; d.pts=Math.max(0,d.pts-S.ppl);
+  d.lvl--; d.pts=Math.max(0,d.pts-(d.lastGain||S.ppl));
 }
+let lvTmp=null;
+function openLevelUp(){
+  const h=H(), d=heroData(h); if(d.lvl>=99) return;
+  const r=rateOf(h.id), est=d.v.map((x,i)=>x+Math.round(r[i]));
+  lvTmp={v:est.slice(), gain:d.lastGain||S.ppl};
+  $("#lvTitle").textContent=`${h.name} passe niveau ${d.lvl+1}`;
+  drawLv();
+  $("#lvSheet").classList.add("open"); $("#lvBg").classList.add("open"); $("#lvSheet").setAttribute("aria-hidden","false");
+}
+function drawLv(){
+  const d=heroData(H());
+  $("#lvFields").innerHTML=STATS.map((s,i)=>`<div class="st"><div class="lb">${s}<small class="est">avant ${d.v[i]}${lvTmp.v[i]-d.v[i]?` · jeu ≈ +${lvTmp.v[i]-d.v[i]}`:''}</small></div><div></div>
+    <div class="stepper"><button data-l="${i}" data-d="-1" aria-label="Moins ${s}">−</button><input inputmode="numeric" data-lf="${i}" aria-label="${s}" value="${lvTmp.v[i]}"><button data-l="${i}" data-d="1" aria-label="Plus ${s}">+</button></div></div>`).join("")
+   +`<div class="st"><div class="lb">Points gagnés<small>à placer ensuite</small></div><div></div><div class="stepper due"><button data-l="g" data-d="-1" aria-label="Moins">−</button><input inputmode="numeric" data-lf="g" aria-label="Points gagnés" value="${lvTmp.gain}"><button data-l="g" data-d="1" aria-label="Plus">+</button></div></div>`;
+}
+function closeLv(){ $("#lvSheet").classList.remove("open"); $("#lvBg").classList.remove("open"); $("#lvSheet").setAttribute("aria-hidden","true"); lvTmp=null; }
+function confirmLv(){
+  const h=H(), d=heroData(h); if(!lvTmp) return;
+  const obs=lvTmp.v.map((x,i)=>Math.max(0,x-d.v[i]));
+  S.grow=S.grow||{}; const g=S.grow[h.id]=S.grow[h.id]||{sum:[0,0,0,0,0],n:0};
+  g.sum=g.sum.map((x,i)=>x+obs[i]); g.n++;
+  d.v=lvTmp.v.slice(); d.auto=obs; d.lvl++; d.pts+=lvTmp.gain; d.lastGain=lvTmp.gain;
+  d.placed=[0,0,0,0,0]; d.touched=1; d.lvlUpAt=d.lvl;
+  save(); closeLv(); renderStats(); renderOrdre();
+}
+$("#lvSheet").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b||!lvTmp) return;
+  if(b.id==="lvCancel") return closeLv();
+  if(b.id==="lvOk") return confirmLv();
+  const k=b.dataset.l, dd=+b.dataset.d; if(k===undefined) return;
+  if(k==="g") lvTmp.gain=Math.max(0,Math.min(20,lvTmp.gain+dd)); else lvTmp.v[+k]=Math.max(0,Math.min(999,lvTmp.v[+k]+dd));
+  drawLv();
+});
+$("#lvSheet").addEventListener("change",e=>{const k=e.target.dataset.lf; if(k===undefined||!lvTmp) return;
+  const v=Math.max(0,Math.min(999,parseInt(e.target.value,10)||0)); if(k==="g") lvTmp.gain=Math.min(20,v); else lvTmp.v[+k]=v; setTimeout(drawLv,0);});
+$("#lvSheet").addEventListener("focusin",e=>{if(e.target.dataset.lf!==undefined)e.target.select();});
+$("#lvBg").addEventListener("click",closeLv);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&lvTmp)closeLv();});
 function renderOrdre(){
   const h=H(), d=heroData(h);
   const todo=NEXT[h.id].filter(x=>findSkill(h,x[0])&&!known(h.id,x[0])).slice(0,3);
@@ -711,11 +793,20 @@ function renderOrdre(){
       if(team.includes(x)&&!known(k[0],k[1])) alerts.push(`Personne n'a <b>${k[1]}</b> (${x.name}) : ${k[2]}.`);
     });
   }
+  const progs=h.trees.map(t=>[t[0],progOf(h.id,t[0])]).filter(x=>x[1]&&x[1].y);
+  const c=S.chap||0, bosses=FOES.map((f,i)=>[f,i]).filter(x=>x[0][1]===c&&x[0][2]);
+  const miss=GEAR.filter(g=>g[0]===c&&!isGot(g));
+  const chapCard=`<div class="card"><h3 class="ch">Ce chapitre · ${CHAPS[c]}</h3>
+    ${bosses.map(([f,i])=>{const [k,n]=readiness(f[0]);return `<div class="ready"><div><div class="n" style="font-weight:700">${esc(f[0])}</div>${n?`<div class="d">Savoirs utiles appris : <span class="score ${k===n?'ok':''}">${k}/${n}</span></div>`:''}</div><button class="chip" data-boss="${i}">Préparer</button></div>`}).join("")||'<p class="d" style="margin:2px 0">Pas de boss noté pour ce chapitre.</p>'}
+    ${miss.length?`<div class="d" style="margin:8px 0 2px;font-weight:700;color:var(--ink)">À récupérer (${miss.length})</div>${miss.slice(0,5).map(g=>`<label class="mini"><input type="checkbox" data-got="${esc(gotKey(g))}"><div>${esc(g[2])} <span class="d">· ${esc(g[1])}${g[3]?', '+esc(g[3]):''}</span></div></label>`).join("")}`:'<p class="d" style="margin:6px 0 0">Tout le barda noté pour ce chapitre est récupéré.</p>'}
+  </div>`;
   $("#p-ordre").innerHTML=`<div class="card">
     <h3 class="ch">À apprendre ensuite · ${h.name}, niv. ${d.lvl}</h3>
+    ${progs.map(([tn,p])=>`<p class="hint" style="margin:0 0 4px">En cours : <b>${esc(p.sk)}</b> ${p.x}/${p.y} <span class="en">· ${tn}</span>${p.y-p.x<=Math.max(2,p.y*0.2)?' · presque !':''}</p>`).join("")}
     ${todo.length?todo.map(x=>{const [sk,tn]=findSkill(h,x[0]);return `<div class="nx"><div><div class="n">${sk[0]}${sk[4]?'':'<span class="tr"> ≈</span>'}</div><div class="d">${x[1]} <span class="en">· ${tn}</span></div></div><button class="chip" data-learn="${esc(sk[0])}">Appris</button></div>`}).join("")
       :`<p class="d" style="margin:4px 0">Toutes les compétences prioritaires sont apprises. Complète les autres dans Savoirs.</p>`}
   </div>
+  ${chapCard}
   <div class="card">
     <h3 class="ch">Ta compagnie</h3>
     ${alerts.length?`<ul class="al">${alerts.slice(0,5).map(a=>`<li>${a}</li>`).join("")}</ul>`
@@ -725,12 +816,60 @@ function renderOrdre(){
     <p class="lore">${h.lore}</p><ol class="prio">${h.prio.map(p=>`<li><span>${p}</span></li>`).join("")}</ol><div class="note">${h.tip}</div>
   </details>`;
 }
+/* ---------- Préparation des boss ---------- */
+const PREP={
+ "Guetteur de l'Eau":[["ele","Fléau de créature"],["idr","Furie de Bruinen"],["had","Furie de flammes"],["idr","Hâte des Elfes"]],
+ "Chef de clan Gobelins Moria":[["had","Endurance flamme"],["ber","Force compagnie"],["ber","Rage Citadelle"]],
+ "Tambour Gobelin de la Moria":[["ber","Force compagnie"],["ber","Rage Citadelle"],["idr","Furie de Bruinen"]],
+ "Balrog":[["idr","Furie de Bruinen"],["idr","Hâte des Elfes"],["had","Choc débilitant"],["ele","Tir aveuglant"],["ber","Force compagnie"]],
+ "Grand Ouargue Dominant":[["had","Choc débilitant"],["had","Bouclier de pierre"],["ber","Rage Citadelle"],["ele","Perce volonté"],["ele","Fléau de créature"]],
+ "Grima Langue de Serpent":[["mor","Blessures empoisonnées"],["mor","Vol d'objet"],["ele","Tir paralysant"],["idr","Furie de Bruinen"],["had","Colère de Durin"]],
+ "Sharku, capitaine des chevaucheurs":[["idr","Purification"],["mor","Fléau des Ouargues"],["mor","Vol d'objet"],["had","Rage montagnes"],["ber","Colère d'Ecthelion"]],
+ "Capitaine Troll d'Assaut":[["idr","Aura des Valar"],["idr","Présent Galadriel"],["ber","Force compagnie"],["ber","Colère d'Ecthelion"],["ele","Tir paralysant"],["mor","Blessures empoisonnées"]],
+ "Bataille finale du Gouffre":[["ber","Tenez bon"],["ber","Dernier souffle"],["ber","Compagnie Valar"],["idr","Aura des Valar"]],
+ "Gothmog, chef de l'armée des Orques":[["ber","Colère d'Ecthelion"],["eao","Craque Armure"],["eao","Rage de Rohirrim"],["eao","Dissipation"],["idr","Aura des Valar"]],
+ "Capitaine Nazgûl Féroce Ailé":[["ber","Double attaque"],["ber","Colère d'Ecthelion"],["had","Rage montagnes"],["idr","Purification"]],
+ "Roi-Sorcier (Osgiliath)":[["idr","Hâte des Elfes"],["idr","Aura des Valar"],["ber","Colère d'Ecthelion"]],
+ "Roi-Sorcier d'Angmar":[["ber","Double attaque"],["ber","Colère d'Ecthelion"],["had","Choc débilitant"],["idr","Hâte des Elfes"]],
+ "Roi-Sorcier (Pelennor)":[["eao","Silence du mal"],["idr","Aura des Valar"],["idr","Purification"],["ber","Compagnie Valar"],["mor","Vol d'objet"]],
+ "Sauron, Seigneur des Ténèbres":[["idr","Aura des Valar"],["ber","Dernier souffle"],["ber","Furie du Gondor"],["ber","Double attaque"],["ele","Tir visé"],["idr","Frappe destinée"]]
+};
+const STEAL={"Grima Langue de Serpent":"Vol sur Grima","Sharku, capitaine des chevaucheurs":"Vol sur Sharku","Roi-Sorcier (Pelennor)":"Vol sur le Roi-Sorcier","Capitaine Nazgûl Féroce Ailé (Minas Tirith)":"Vol sur le Nazgûl ailé"};
+const HN=id=>HEROES.find(h=>h.id===id).name;
+function readiness(name){const l=PREP[name]||[]; return [l.filter(x=>known(x[0],x[1])).length,l.length];}
+function prepHtml(name){
+  const l=PREP[name]; const st=STEAL[name]?GEAR.filter(g=>g[3]===STEAL[name]):[];
+  if(!l&&!st.length) return "";
+  return `<div class="prep"><h4>Ta compagnie pour ce combat</h4><ul>${(l||[]).map(x=>known(x[0],x[1])?`<li><span class="y">✓</span> ${esc(x[1])} <span class="no">· ${HN(x[0])}</span></li>`:`<li class="no">○ ${esc(x[1])} · ${HN(x[0])}, pas encore appris</li>`).join("")}
+   ${st.map(g=>`<li>${gotKey(g) in (S.got||{})?'<span class="y">✓</span>':'<span style="color:var(--rub)">◆</span>'} À voler : ${esc(g[2])}</li>`).join("")}</ul></div>`;
+}
+/* ---------- Barda possédé ---------- */
+const gotKey=g=>g[1]+"|"+g[2];
+const isGot=g=>!!(S.got&&S.got[gotKey(g)]);
+function setGot(k,on){S.got=S.got||{}; if(on)S.got[k]=1; else delete S.got[k]; save();}
+/* ---------- Savoir en cours (compteurs) ---------- */
+function progOf(id,tree){S.prog=S.prog||{}; S.prog[id]=S.prog[id]||{}; return S.prog[id][tree];}
+function nextInTree(h,ti){
+  const t=h.trees[ti], pref=NEXT[h.id].map(x=>x[0]).find(n=>t[1].some(s=>s[0]===n)&&!known(h.id,n));
+  return pref||(t[1].find(s=>!known(h.id,s[0]))||[null])[0];
+}
+function markLearned(id,name){
+  S.done[kOf(id,name)]=1; const h=HEROES.find(x=>x.id===id);
+  h.trees.forEach((t,ti)=>{const p=progOf(id,t[0]); if(p&&p.sk===name){ const nx=nextInTree(h,ti); S.prog[id][t[0]]=nx?{sk:nx,x:0,y:null}:undefined; }});
+}
 let curTree=0;
 function renderSavoirs(){
   const h=H(); if(curTree>=h.trees.length) curTree=0;
   let ok=0,tot=0; h.trees.forEach(t=>t[1].forEach(sk=>{tot++; if(known(h.id,sk[0])) ok++;}));
   const t=h.trees[curTree];
+  let p=progOf(h.id,t[0]); if(!p){const nx=nextInTree(h,curTree); p=nx?(S.prog[h.id][t[0]]={sk:nx,x:0,y:null}):null;}
+  const left=p&&p.y?Math.max(0,p.y-p.x):null;
   $("#p-savoirs").innerHTML=`<div class="chips">${h.trees.map((x,i)=>`<button class="chip ${i===curTree?'on':''}" data-t="${i}">${x[0]}</button>`).join("")}</div>
+  ${p?`<div class="card"><label class="d" for="pSk">Savoir en cours dans ce menu (jauge du jeu)</label>
+    <div class="prog" style="margin-top:4px"><select class="sel" id="pSk">${t[1].filter(s=>!known(h.id,s[0])).map(s=>`<option ${s[0]===p.sk?'selected':''}>${esc(s[0])}</option>`).join("")}</select>
+    <div class="stepper"><button data-px="-1" aria-label="Moins">−</button><input inputmode="numeric" id="pX" aria-label="Points actuels" value="${p.x}"><button data-px="1" aria-label="Plus">+</button></div>
+    <span class="slash">/</span><input class="ny" inputmode="numeric" id="pY" aria-label="Points requis" placeholder="?" value="${p.y??''}"></div>
+    <p class="hint">${p.y?(left?`Plus que <b>${left}</b> utilisation${left>1?'s':''} d'une compétence de ce menu pour débloquer <b>${esc(p.sk)}</b>.`:`<b>${esc(p.sk)}</b> est débloqué ! <button class="chip" id="pDone" style="min-height:32px;margin-left:4px">Appris</button>`):'Recopie le compteur du jeu (par exemple 6/20) pour suivre ta progression.'}</p></div>`:''}
   <div class="card">
     <div class="progress"><span>${ok} sur ${tot} appris</span><div class="bar"><i style="width:${tot?ok/tot*100:0}%;background:var(--good)"></i></div></div>
     <div style="margin-top:4px">${t[1].map((s,si)=>{const k=kOf(h.id,s[0]);return `<label class="sk"><input type="checkbox" data-k="${esc(k)}" ${S.done[k]?'checked':''}><div><div class="n">${s[0]}${s[4]?'':'<span class="tr"> ≈</span>'}${s[3]?TAG[s[3]]:''}</div><div class="d">${s[2]}${s[1]?` <span class="en">· ${s[1]}</span>`:''}</div></div></label>`}).join("")}</div>
@@ -747,10 +886,10 @@ $("#p-stats").addEventListener("click",e=>{
   const h=H(), d=heroData(h);
   if(b.dataset.b){S.build[h.id]=b.dataset.b;}
   else if(b.id==="apply"){const add=recommend(d.v,h.builds[S.build[h.id]],d.pts);d.v=d.v.map((x,i)=>x+add[i]);d.placed=d.placed.map((x,i)=>x+add[i]);d.pts=0;d.touched=1;}
-  else if(b.id==="lvlup"){levelUp(d);}
+  else if(b.id==="lvlup"){openLevelUp(); return;}
   else if(b.dataset.s){
     const f=b.dataset.s, s=+b.dataset.d; d.touched=1;
-    if(f==="lvl"){ if(s>0) levelUp(d); else levelDown(d); }
+    if(f==="lvl"){ if(s>0){ openLevelUp(); return; } else levelDown(d); }
     else if(f==="pts"){ d.pts=clampV(f,d.pts+s); }
     else { const i=+f.slice(1);
       if(s>0){ d.v[i]=clampV(f,d.v[i]+1); if(d.pts>0){d.pts--; d.placed[i]++;} }
@@ -762,18 +901,30 @@ $("#p-stats").addEventListener("click",e=>{
 /* Apprentissage : après un passage de niveau, une valeur corrigée à la main révèle la vraie hausse du jeu */
 function learn(i,delta){
   const d=S.stats[S.hero]; if(!delta||!d.auto||!d.lvlUpAt||d.lvlUpAt!==d.lvl) return;
-  const obs=Math.max(0,d.auto[i]+delta); d.auto[i]=obs;
-  if(!S.rate) S.rate={};
-  const r=(S.rate[S.hero]||GROW[S.hero]||GROW_DEF).slice();
-  r[i]=r[i]*0.6+obs*0.4; S.rate[S.hero]=r;
+  const g=(S.grow||{})[S.hero]; if(!g) return;
+  const nv=Math.max(0,d.auto[i]+delta); g.sum[i]+=nv-d.auto[i]; d.auto[i]=nv;
 }
 $("#p-stats").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;const d=heroData(H()),v=clampV(f,parseInt(e.target.value,10)||0);d.touched=1;
   if(f==="lvl")d.lvl=v; else if(f==="pts")d.pts=v; else { const i=+f.slice(1); learn(i,v-d.v[i]); d.v[i]=v; }
   save(); setTimeout(renderStats,0);});
 $("#p-stats").addEventListener("focusin",e=>{if(e.target.dataset.f)e.target.select();});
-$("#p-ordre").addEventListener("click",e=>{const b=e.target.closest("[data-learn]");if(!b)return;S.done[kOf(S.hero,b.dataset.learn)]=1;save();renderOrdre();renderSavoirs();});
-$("#p-savoirs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;curTree=+b.dataset.t;renderSavoirs();});
-$("#p-savoirs").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)S.done[k]=1;else delete S.done[k];save();renderSavoirs();renderOrdre();});
+$("#p-ordre").addEventListener("click",e=>{
+  const bo=e.target.closest("[data-boss]"); if(bo){goBoss(+bo.dataset.boss);return;}
+  const b=e.target.closest("[data-learn]");if(!b)return;markLearned(S.hero,b.dataset.learn);save();renderOrdre();renderSavoirs();});
+$("#p-ordre").addEventListener("change",e=>{const k=e.target.dataset.got;if(!k)return;setGot(k,e.target.checked);setTimeout(()=>{renderOrdre();renderGear();},150);});
+$("#p-savoirs").addEventListener("click",e=>{
+  const h=H(), tn=h.trees[curTree][0], p=progOf(h.id,tn);
+  if(e.target.id==="pDone"&&p){markLearned(h.id,p.sk);save();renderSavoirs();renderOrdre();return;}
+  const px=e.target.closest("[data-px]"); if(px&&p){p.x=Math.max(0,Math.min(999,p.x+(+px.dataset.px)));save();renderSavoirs();renderOrdre();return;}
+  const b=e.target.closest(".chip[data-t]");if(!b)return;curTree=+b.dataset.t;renderSavoirs();});
+$("#p-savoirs").addEventListener("change",e=>{
+  const h=H(), tn=h.trees[curTree][0], p=progOf(h.id,tn);
+  if(e.target.id==="pSk"&&p){p.sk=e.target.value;p.x=0;p.y=null;}
+  else if(e.target.id==="pX"&&p){p.x=Math.max(0,parseInt(e.target.value,10)||0);}
+  else if(e.target.id==="pY"&&p){const y=parseInt(e.target.value,10);p.y=y>0?y:null;}
+  else { const k=e.target.dataset.k; if(!k) return;
+    if(e.target.checked){ markLearned(h.id,k.slice(h.id.length+1)); } else delete S.done[k]; }
+  save(); setTimeout(()=>{renderSavoirs();renderOrdre();},0);});
 
 /* ================= Ennemis ================= */
 let fBoss=false;
@@ -783,11 +934,20 @@ function renderFoes(){
   $("#foeChips").innerHTML=`<button class="chip ${fBoss?'on':''}" id="bossOnly">Boss seulement</button><span class="legendline" style="margin:0"><span class="pill weak">▲ faible</span><span class="pill strong">▼ résiste</span><span class="pill immu">✕ immunisé</span></span>`;
   const list=FOES.filter(f=>(c<0||f[1]===c)&&(!fBoss||f[2])&&(!q||norm([f[0],CHAPS[f[1]],f[7],...f[4],...f[5],...f[6]].join(" ")).includes(q)));
   const P=(a,cl,s)=>a.map(x=>`<span class="pill ${cl}">${s} ${esc(x)}</span>`).join("");
-  $("#foes").innerHTML=list.length?list.map(f=>`<details class="foe"><summary><span class="n">${esc(f[0])}${f[2]?TAG.boss:''}</span><span class="c">${CHAPS[f[1]]}</span>${(f[4].length+f[5].length+f[6].length)?`<span class="pills">${P(f[4],"weak","▲")}${P(f[5],"strong","▼")}${P(f[6],"immu","✕")}</span>`:''}</summary><p class="tip">${esc(f[7])}</p></details>`).join(""):'<div class="empty">Aucun ennemi ne correspond.</div>';
+  $("#foes").innerHTML=list.length?list.map(f=>`<details class="foe" id="foe-${FOES.indexOf(f)}"><summary><span class="n">${esc(f[0])}${f[2]?TAG.boss:''}</span><span class="c">${CHAPS[f[1]]}</span>${(f[4].length+f[5].length+f[6].length)?`<span class="pills">${P(f[4],"weak","▲")}${P(f[5],"strong","▼")}${P(f[6],"immu","✕")}</span>`:''}</summary>${f[2]?prepHtml(f[0]):''}<p class="tip">${esc(f[7])}</p></details>`).join(""):'<div class="empty">Aucun ennemi ne correspond.</div>';
 }
 $("#q").addEventListener("input",renderFoes);
 $("#chap").addEventListener("change",renderFoes);
 $("#foeChips").addEventListener("click",e=>{if(e.target.id==="bossOnly"){fBoss=!fBoss;renderFoes();}});
+function goView(v){
+  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+  window.scrollTo(0,0);
+}
+function goBoss(i){
+  goView("foes"); $("#q").value=""; fBoss=false; $("#chap").value=String(FOES[i][1]); renderFoes();
+  const el=document.getElementById("foe-"+i); if(el){el.open=true; setTimeout(()=>el.scrollIntoView({block:"start",behavior:"smooth"}),50);}
+}
 
 /* ================= Barda ================= */
 let gMode="chap";
@@ -799,16 +959,18 @@ function fillGsel(){
   else s.style.display="none";
 }
 function renderGear(){
-  const v=$("#gsel").value, row=(who,g)=>`<div class="gear"><div class="who">${esc(who)}</div><div><div class="it">${esc(g[2])}${g[4]?'':'<span class="tr"> ≈</span>'}</div>${g[3]?`<div class="how">${esc(g[3])}</div>`:''}</div></div>`;
+  const v=$("#gsel").value, row=(who,g)=>`<div class="gear ${isGot(g)?'got':''}"><input type="checkbox" aria-label="Obtenu" data-got="${esc(gotKey(g))}" ${isGot(g)?'checked':''}><div class="who">${esc(who)}</div><div><div class="it">${esc(g[2])}${g[4]?'':'<span class="tr"> ≈</span>'}</div>${g[3]?`<div class="how">${esc(g[3])}</div>`:''}</div></div>`;
   let html="";
   if(gMode==="chap") html=GEAR.filter(g=>g[0]===+v).map(g=>row(g[1],g)).join("");
   else if(gMode==="perso") html=GEAR.filter(g=>g[1]===v).map(g=>row(GCHAPS[g[0]].replace("Champs du ","").replace("Ouest de la ","O. ").replace("Est de la ","E. ").replace("Mode Maléfique","Maléfique").replace("Gorges de l'","").replace("Plaines du ",""),g)).join("");
   else if(gMode==="stones") html=STONES.map(s=>`<div class="stone"><b>${s[0]}</b><span>${s[1]} · ${s[2]}</span></div>`).join("");
   else html=`<p style="margin:2px 0 6px">Apprends <b>Vol d'objet</b> à Morwen et utilise-le sur chaque boss.</p>`+GEAR.filter(g=>/^Vol/.test(g[3])).map(g=>row(g[1],g)).join("");
+  if(gMode==="chap"){const l=GEAR.filter(g=>g[0]===+v); if(l.length) html=`<p class="d" style="margin:0 0 4px">${l.filter(isGot).length} sur ${l.length} obtenus. Coche ce que tu as.</p>`+html;}
   $("#gear").innerHTML=html||'<div class="empty">Rien de noté ici.</div>';
 }
 $("#gseg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gMode=b.dataset.g;document.querySelectorAll("#gseg button").forEach(x=>x.classList.toggle("on",x===b));fillGsel();renderGear();});
 $("#gsel").addEventListener("change",renderGear);
+$("#gear").addEventListener("change",e=>{const k=e.target.dataset.got;if(!k)return;setGot(k,e.target.checked);setTimeout(()=>{renderGear();renderOrdre();},0);});
 
 /* ================= Savoir ================= */
 $("#tips").innerHTML=TIPS.map(t=>`<details class="tipd"><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join("");
@@ -817,6 +979,26 @@ $("#legend").innerHTML=`<p style="margin:0 0 6px"><span class="tag t-top" style=
 <p style="margin:0 0 8px">Points gagnés à chaque niveau : <select class="sel" id="ppl" style="min-height:38px;width:auto">${[1,2,3,4,5].map(n=>`<option ${n===S.ppl?"selected":""}>${n}</option>`).join("")}</select></p>
 <p style="margin:0 0 8px;color:var(--mute)">Stats et savoirs cochés restent sur cet appareil.</p>
 <button class="chip" id="reset">Tout effacer</button>`;
+$("#tips").insertAdjacentHTML("afterend",`<div class="card ui" id="backup" style="font-size:14px"><h3 class="ch">Sauvegarde de tes données</h3>
+<p style="margin:0">Copie ce code et garde-le (dans tes notes par exemple). Il permet de tout restaurer sur un autre téléphone.</p>
+<div class="row-btn"><button class="chip" id="bkCopy">Copier mon code</button><button class="chip" id="bkShowRestore">Restaurer un code</button></div>
+<textarea class="code" id="bkOut" readonly hidden aria-label="Code de sauvegarde"></textarea>
+<div id="bkIn" hidden><textarea class="code" id="bkText" placeholder="Colle ton code ici" aria-label="Code à restaurer"></textarea>
+<div class="row-btn"><button class="chip" id="bkRestore">Restaurer</button></div><p class="hint" id="bkMsg"></p></div></div>`);
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.trim()))));
+let bkArmed=false;
+$("#backup").addEventListener("click",async e=>{
+  if(e.target.id==="bkCopy"){const code=enc(S),o=$("#bkOut");o.value=code;o.hidden=false;o.select();
+    try{await navigator.clipboard.writeText(code);e.target.textContent="Code copié";}catch(err){e.target.textContent="Sélectionne et copie le code";}}
+  if(e.target.id==="bkShowRestore"){$("#bkIn").hidden=false;$("#bkText").focus();}
+  if(e.target.id==="bkRestore"){
+    let o; try{o=dec($("#bkText").value); if(!o||typeof o!=="object"||!o.stats) throw 0;}catch(err){$("#bkMsg").textContent="Ce code n'est pas valide.";return;}
+    if(!bkArmed){bkArmed=true;e.target.textContent="Confirmer : remplace tout";$("#bkMsg").textContent="Tes données actuelles seront remplacées.";return;}
+    try{localStorage.setItem("ta2",JSON.stringify(o));}catch(err){}
+    location.reload();
+  }
+});
 $("#legend").addEventListener("change",e=>{if(e.target.id==="ppl"){S.ppl=+e.target.value;save();renderStats();}});
 $("#legend").addEventListener("click",e=>{if(e.target.id==="reset"){S.done={};S.stats={};save();renderTeam();e.target.textContent="Effacé";}});
 
@@ -827,7 +1009,20 @@ $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
   if(b.dataset.v==="gear"&&gMode==="perso"){fillGsel();renderGear();}
   window.scrollTo(0,0);});
 
-renderTeam();showPane();renderFoes();fillGsel();renderGear();
+if(typeof S.chap!=="number") S.chap=0;
+$("#curChap").innerHTML=CHAPS.map((c,i)=>`<option value="${i}">${i+1} · ${c}</option>`).join("");
+$("#curChap").value=String(S.chap); $("#chap").value=String(S.chap);
+$("#curChap").addEventListener("change",e=>{S.chap=+e.target.value;save();$("#chap").value=String(S.chap);renderFoes();if(gMode==="chap"){$("#gsel").value=String(S.chap);renderGear();}renderOrdre();});
+/* Compteurs vus sur les captures du jeu */
+if(S.ver===4){
+  const P={ber:{"Art de l'Épée":["Contre-attaque",8,20],"Meneur":["Communauté pure",6,20],"Comp. passive":["Force Citadelle",9,10]},
+    idr:{"Pouvoirs d'Esprit":["Présent Galadriel",9,25],"Art de l'Épée":["Tranché éreintant",6,15],"Comp. passive":["Esquive d'Elfe",8,10]},
+    had:{"Art de la Hache":["Hache enflammée",2,5],"Pouvoirs d'Esprit":["Endurance flamme",1,15],"Comp. passive":["Esquive de Nain",8,10]},
+    ele:{"Art de l'Arc":["Rafale de flèches",4,15],"Art de Rôdeur":["Perce volonté",0,10],"Comp. passive":["Esquive rôdeur",8,10]}};
+  S.prog=S.prog||{}; for(const id in P){S.prog[id]=S.prog[id]||{}; for(const t in P[id]) if(!S.prog[id][t]) S.prog[id][t]={sk:P[id][t][0],x:P[id][t][1],y:P[id][t][2]};}
+  S.ver=5; save();
+}
+renderTeam();showPane();renderFoes();fillGsel();$("#gsel").value=String(S.chap);renderGear();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
 }
 </script>

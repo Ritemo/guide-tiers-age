@@ -9,6 +9,14 @@ Guide de poche pour le jeu *Le Seigneur des Anneaux : Le Tiers Âge* (PS2, Xbox,
 
 Les stats saisies et les cases cochées restent enregistrées sur le téléphone, même hors connexion.
 
+Gestes courants :
+- **Niveau gagné** : bouton « J'ai gagné un niveau » (ou + du niveau), recopier les stats affichées par le jeu, valider. L'appli apprend la vraie hausse de chaque perso et conseille les points à placer.
+- **Chapitre en cours** : menu en haut à droite. Ennemis, Barda et Conseils se règlent dessus.
+- **Préparer un boss** : Compagnie > Conseils > Ce chapitre > Préparer.
+- **Savoir en cours** : Compagnie > Savoirs, recopier la jauge du jeu (par exemple 6/20).
+- **Barda** : cocher l'équipement obtenu.
+- **Changer de téléphone** : Savoir > Sauvegarde de tes données > Copier mon code, puis Restaurer un code sur le nouveau téléphone.
+
 ## Comment ça marche
 
 ```
