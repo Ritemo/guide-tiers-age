@@ -1085,7 +1085,16 @@ if(S.ver===4){
   S.ver=5; save();
 }
 renderTeam();showPane();renderFoes();fillGsel();$("#gsel").value=String(S.chap);renderGear();
-if(CL.pending) setTimeout(()=>pushCloud(),1500);
+/* Lien de configuration : #cfg=<base64 de {"u":adresse,"k":clé}> */
+if(location.hash.startsWith("#cfg=")){
+  try{const c=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(5).replace(/-/g,"+").replace(/_/g,"/")))));
+    if(/^https:\/\/script\.google\.com\//.test(c.u)&&c.k){CL.url=c.u;CL.cle=c.k;CL.pending=1;saveCL();
+      goView("tips"); drawCloud(); setTimeout(()=>{const m=$("#clMsg"); if(m) m.textContent="Sauvegarde Drive configurée. Premier envoi…";},50);
+      pushCloud().then(()=>{const m=$("#clMsg"); if(m) m.textContent=CL.err?"Configurée, mais le premier envoi a échoué : "+CL.err:"Sauvegarde Drive configurée et testée : ça marche.";});}
+  }catch(e){}
+  history.replaceState(null,"",location.pathname+location.search);
+}
+else if(CL.pending) setTimeout(()=>pushCloud(),1500);
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
 }
 </script>
