@@ -671,7 +671,7 @@ function renderStats(){
     <div class="legendline"><b></b>part visée, voie ${esc(S.build[h.id])}</div>
     <div class="verdict ${n?'':'calm'}" aria-live="polite">
       ${n?`<div class="k">${pts(n)} à placer. Conseil :</div><div class="big">${parts.join(" · ")}</div>
-        <p>${d.auto&&d.auto.some(x=>x)?'Le jeu a déjà monté des stats (≈ estimation) : si une valeur diffère, tape la vraie dans la case. ':''}Touche + pour poser un point, le compteur baisse tout seul.</p>`
+        <p>${d.auto&&d.auto.some(x=>x)?'Le jeu a déjà monté des stats (≈ estimation) : si une valeur diffère, tape la vraie dans la case : l\'appli apprend et visera plus juste au prochain niveau. ':''}Touche + pour poser un point, le compteur baisse tout seul.</p>`
        :`<div class="k">${posed?`Niveau ${d.lvl} : tout est placé.`:`Rien à placer.`} Au prochain niveau :</div><div class="big">${parts.join(" · ")}</div>
         <p>Monte le niveau avec + : la hausse naturelle (≈) et les ${S.ppl} points arrivent tout seuls. Taper une valeur dans une case la corrige sans toucher aux points.</p>`}
     </div>
@@ -684,10 +684,10 @@ const GROW={ber:[.88,.93,.71,.67,.65],idr:[.51,.87,.45,.87,.88],had:[.69,.44,1.1
 const GROW_DEF=[.7,.7,.7,.7,.7];
 function levelUp(d){
   if(d.lvl>=99) return;
-  const g=GROW[S.hero]||GROW_DEF; if(!d.acc) d.acc=[.5,.5,.5,.5,.5];
+  const g=(S.rate&&S.rate[S.hero])||GROW[S.hero]||GROW_DEF; if(!d.acc) d.acc=[.5,.5,.5,.5,.5];
   d.auto=[0,0,0,0,0];
   for(let i=0;i<5;i++){ d.acc[i]+=g[i]; const inc=Math.floor(d.acc[i]+1e-9); d.acc[i]-=inc; d.v[i]+=inc; d.auto[i]=inc; }
-  d.lvl++; d.pts+=S.ppl; d.placed=[0,0,0,0,0]; d.touched=1;
+  d.lvl++; d.pts+=S.ppl; d.placed=[0,0,0,0,0]; d.touched=1; d.lvlUpAt=d.lvl;
 }
 function levelDown(d){
   if(d.lvl<=1) return;
@@ -759,8 +759,17 @@ $("#p-stats").addEventListener("click",e=>{
   } else return;
   save(); renderStats();
 });
+/* Apprentissage : après un passage de niveau, une valeur corrigée à la main révèle la vraie hausse du jeu */
+function learn(i,delta){
+  const d=S.stats[S.hero]; if(!delta||!d.auto||!d.lvlUpAt||d.lvlUpAt!==d.lvl) return;
+  const obs=Math.max(0,d.auto[i]+delta); d.auto[i]=obs;
+  if(!S.rate) S.rate={};
+  const r=(S.rate[S.hero]||GROW[S.hero]||GROW_DEF).slice();
+  r[i]=r[i]*0.6+obs*0.4; S.rate[S.hero]=r;
+}
 $("#p-stats").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;const d=heroData(H()),v=clampV(f,parseInt(e.target.value,10)||0);d.touched=1;
-  if(f==="lvl")d.lvl=v; else if(f==="pts")d.pts=v; else d.v[+f.slice(1)]=v; save(); renderStats();});
+  if(f==="lvl")d.lvl=v; else if(f==="pts")d.pts=v; else { const i=+f.slice(1); learn(i,v-d.v[i]); d.v[i]=v; }
+  save(); setTimeout(renderStats,0);});
 $("#p-stats").addEventListener("focusin",e=>{if(e.target.dataset.f)e.target.select();});
 $("#p-ordre").addEventListener("click",e=>{const b=e.target.closest("[data-learn]");if(!b)return;S.done[kOf(S.hero,b.dataset.learn)]=1;save();renderOrdre();renderSavoirs();});
 $("#p-savoirs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;curTree=+b.dataset.t;renderSavoirs();});
