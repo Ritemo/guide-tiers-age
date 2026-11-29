@@ -43,6 +43,21 @@ Pas de robot, pas de base de données : l'appli est un simple site hébergé gra
 
 Pour avoir un vrai fichier APK : coller l'adresse sur https://www.pwabuilder.com, puis **Package for stores > Android**.
 
+
+## Sauvegarde Google Drive (une seule fois)
+
+L'appli peut enregistrer toute seule tes données dans ton Google Drive, dans le dossier « Guide Tiers Âge » (fichier `guide-tiers-age-sauvegarde.json`, plus une copie par jour des 10 derniers jours dans « historique »). Le script tourne sur ton compte Google : personne d'autre n'y a accès.
+
+1. Va sur https://script.google.com, puis **Nouveau projet**. Renomme-le « Sauvegarde Tiers Âge ».
+2. Efface le contenu de `Code.gs` et colle celui du fichier `Code.gs` reçu (ou celui du dossier `apps-script` du dépôt, en remplaçant `REMPLACE_MOI` par une clé secrète de ton choix). Enregistre (icône disquette).
+3. Dans la liste des fonctions en haut, choisis **autoriser**, puis **Exécuter**. Accepte les autorisations Google Drive (si Google affiche « Application non validée » : **Paramètres avancés**, puis **Accéder à Sauvegarde Tiers Âge**).
+4. **Déployer > Nouveau déploiement**. Type : **Application Web**. Exécuter en tant que : **Moi**. Qui a accès : **Tout le monde**. Clique sur **Déployer** et copie l'**URL de l'application Web** (elle finit par `/exec`).
+5. Dans l'appli : onglet **Savoir > Sauvegarde Google Drive**, colle l'adresse et la clé, puis **Enregistrer et tester**.
+
+Si tu modifies le script plus tard : **Déployer > Gérer les déploiements > Modifier > Nouvelle version**, pour garder la même adresse.
+
+Ne mets jamais ta clé dans le dépôt GitHub : il est public.
+
 ## Modifier l'appli
 
 1. Modifier `index.html` (bouton crayon dans GitHub, ou nouvel envoi du fichier).

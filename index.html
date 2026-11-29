@@ -626,7 +626,10 @@ const TAG={top:'<span class="tag t-top">clé</span>',boss:'<span class="tag t-bo
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 let S={hero:"ber",pane:"stats",done:{},stats:{},build:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem("ta2")||"{}"));}catch(e){}
-const save=()=>{try{localStorage.setItem("ta2",JSON.stringify(S));}catch(e){}};
+let CL={}; try{CL=JSON.parse(localStorage.getItem("ta-cloud")||"{}");}catch(e){}
+const saveCL=()=>{try{localStorage.setItem("ta-cloud",JSON.stringify(CL));}catch(e){}};
+let syncT=null, syncing=false, pullArmed=false;
+const save=()=>{try{localStorage.setItem("ta2",JSON.stringify(S));}catch(e){} scheduleSync();};
 const H=()=>HEROES.find(h=>h.id===S.hero);
 const pts=n=>n+(n>1?" points":" point");
 
@@ -999,6 +1002,65 @@ $("#backup").addEventListener("click",async e=>{
     location.reload();
   }
 });
+/* ================= Sauvegarde Google Drive (Apps Script privé) ================= */
+function resume(){
+  const out={chapitre:CHAPS[S.chap||0],compagnie:[]};
+  HEROES.forEach(h=>{const d=S.stats[h.id]; if(!d||!d.touched) return;
+    const appris=[]; h.trees.forEach(t=>t[1].forEach(sk=>{if(known(h.id,sk[0])) appris.push(t[0]+" : "+sk[0]);}));
+    const pr=(S.prog&&S.prog[h.id])||{};
+    const enCours=h.trees.map(t=>{const p=pr[t[0]];return p?`${t[0]} : ${p.sk} ${p.x}/${p.y??"?"}`:null;}).filter(Boolean);
+    out.compagnie.push({nom:h.name,niveau:d.lvl,voie:S.build[h.id],stats:Object.fromEntries(STATS.map((st,i)=>[st,d.v[i]])),pointsAPlacer:d.pts,savoirsAppris:appris,enCours});});
+  out.bardaObtenu=Object.keys(S.got||{});
+  return out;
+}
+function scheduleSync(){ if(!CL.url||!CL.cle) return; CL.pending=1; saveCL(); clearTimeout(syncT); syncT=setTimeout(()=>pushCloud(),4000); drawCloud(); }
+async function pushCloud(keep){
+  if(!CL.url||!CL.cle||syncing) return; syncing=true; clearTimeout(syncT);
+  try{
+    const r=await fetch(CL.url,{method:"POST",keepalive:!!keep,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({cle:CL.cle,resume:resume(),donnees:S})});
+    const j=await r.json(); if(!j.ok) throw new Error(j.erreur||"refusé");
+    CL.last=j.le; CL.pending=0; CL.err="";
+  }catch(e){ CL.err=navigator.onLine?String(e.message||e):"hors connexion, nouvel essai plus tard"; }
+  syncing=false; saveCL(); drawCloud();
+}
+const fmtDate=t=>{try{return new Intl.DateTimeFormat("fr-FR",{dateStyle:"medium",timeStyle:"short"}).format(new Date(t));}catch(e){return t;}};
+function drawCloud(){
+  const el=document.getElementById("cloud"); if(!el) return;
+  const on=CL.url&&CL.cle&&!el.dataset.edit;
+  el.innerHTML=`<h3 class="ch">Sauvegarde Google Drive</h3>`+(on?
+    `<p style="margin:0">${CL.pending?(syncing?"Envoi en cours…":"Modification en attente d'envoi."):"À jour."}${CL.last?` Dernière sauvegarde : <b>${fmtDate(CL.last)}</b>.`:""}</p>
+     ${CL.err?`<p class="hint" style="color:var(--rub)">Échec : ${esc(CL.err)}</p>`:""}
+     <div class="row-btn"><button class="chip" id="clNow">Sauvegarder maintenant</button><button class="chip" id="clPull">${pullArmed?"Confirmer : remplace tout":"Recharger depuis Drive"}</button><button class="chip" id="clEdit">Réglages</button></div>
+     <p class="hint" id="clMsg">L'appli enregistre toute seule dans ton Drive à chaque changement.</p>`
+   :`<p style="margin:0 0 6px">Colle l'adresse de ton script et ta clé (voir le README du dépôt).</p>
+     <input class="search" id="clUrl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(CL.url||"")}" aria-label="Adresse du script">
+     <input class="search" id="clKey" type="password" autocomplete="off" placeholder="Clé secrète" value="${esc(CL.cle||"")}" aria-label="Clé secrète" style="margin-top:6px">
+     <div class="row-btn"><button class="chip" id="clSave">Enregistrer et tester</button>${CL.url?`<button class="chip" id="clCancel">Annuler</button>`:""}</div><p class="hint" id="clMsg"></p>`);
+}
+$("#backup").insertAdjacentHTML("beforebegin",`<div class="card ui" id="cloud" style="font-size:14px"></div>`);
+drawCloud();
+$("#cloud").addEventListener("click",async e=>{
+  const id=e.target.id, el=$("#cloud");
+  if(id==="clEdit"){el.dataset.edit=1;drawCloud();}
+  if(id==="clCancel"){delete el.dataset.edit;drawCloud();}
+  if(id==="clSave"){
+    const url=$("#clUrl").value.trim(), cle=$("#clKey").value.trim();
+    if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)||!cle){$("#clMsg").textContent="Adresse ou clé manquante. L'adresse commence par https://script.google.com/";return;}
+    CL.url=url;CL.cle=cle;saveCL();delete el.dataset.edit;$("#clMsg")&&($("#clMsg").textContent="Test en cours…");
+    await pushCloud(); if(!CL.err) $("#clMsg").textContent="Ça marche : ta sauvegarde est dans ton Drive.";
+  }
+  if(id==="clNow"){await pushCloud(); if(!CL.err) $("#clMsg").textContent="Sauvegardé.";}
+  if(id==="clPull"){
+    if(!pullArmed){pullArmed=true;drawCloud();$("#clMsg").textContent="Tes données sur ce téléphone seront remplacées par celles du Drive.";return;}
+    pullArmed=false;
+    try{const r=await fetch(CL.url+(CL.url.includes("?")?"&":"?")+"cle="+encodeURIComponent(CL.cle)); const j=await r.json();
+      if(!j.ok) throw new Error(j.erreur||"refusé");
+      localStorage.setItem("ta2",JSON.stringify(j.sauvegarde.donnees)); CL.pending=0; saveCL(); location.reload();
+    }catch(err){drawCloud();$("#clMsg").textContent="Échec du rechargement : "+(err.message||err);}
+  }
+});
+window.addEventListener("online",()=>{if(CL.pending) pushCloud();});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&CL.pending) pushCloud(true);});
 $("#legend").addEventListener("change",e=>{if(e.target.id==="ppl"){S.ppl=+e.target.value;save();renderStats();}});
 $("#legend").addEventListener("click",e=>{if(e.target.id==="reset"){S.done={};S.stats={};save();renderTeam();e.target.textContent="Effacé";}});
 
@@ -1023,6 +1085,7 @@ if(S.ver===4){
   S.ver=5; save();
 }
 renderTeam();showPane();renderFoes();fillGsel();$("#gsel").value=String(S.chap);renderGear();
+if(CL.pending) setTimeout(()=>pushCloud(),1500);
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
 }
 </script>
