@@ -148,7 +148,7 @@ select.sel{border:1px solid var(--line);background:var(--page);border-radius:11p
 /* Astuces */
 .tipd{border-top:1px solid var(--line)}
 .tipd:first-child{border-top:0}
-.tipd summary{list-style:none;cursor:pointer;padding:10px 0;font:700 16px Alegreya,serif;display:flex;justify-content:space-between;gap:8px}
+.tipd summary{list-style:none;cursor:pointer;padding:10px 0;min-height:44px;align-items:center;font:700 16px Alegreya,serif;display:flex;justify-content:space-between;gap:8px}
 .tipd summary::-webkit-details-marker{display:none}
 .tipd summary::after{content:"+";color:var(--gold);font-family:"Alegreya Sans"}
 .tipd[open] summary::after{content:"−"}
@@ -220,7 +220,7 @@ label.gear{cursor:pointer}
 .banner{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;border:1.5px solid var(--rub);background:var(--badbg);border-radius:12px;padding:8px 10px;margin:0 0 6px;font:14.5px/1.3 "Alegreya Sans"}
 .banner b{color:var(--rub)}
 .banner .chip{min-height:40px;padding:0 11px}
-details.fold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:32px}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary::after{content:"+";color:var(--gold);font:700 18px "Alegreya Sans"}
 details.fold[open]>summary::after{content:"−"}
