@@ -732,7 +732,7 @@ function renderStats(){
         <div class="stepper"><button data-s="v${i}" data-d="-1" aria-label="Moins ${s}">−</button><input inputmode="numeric" data-f="v${i}" aria-label="${s}" value="${d.v[i]}"><button data-s="v${i}" data-d="1" aria-label="Plus ${s}">+</button></div>
       </div>`).join("")}
     </div>
-    <div class="legendline"><b></b>part visée, voie ${esc(S.build[h.id])}${hasEq?" · calcul sans l'équipement":""}</div>
+    <div class="legendline"><b></b>part visée, voie ${esc(S.build[h.id])}</div>
     <div class="verdict ${n?'':'calm'}" aria-live="polite">
       ${n?`<div class="k">${pts(n)} à placer. Conseil :</div><div class="big">${parts.join(" · ")}</div>
         <p>Le conseil tient compte de ce que le jeu ajoutera tout seul sur les 10 prochains niveaux. Touche + sur une stat pour poser un point, − pour l'annuler.</p>`
@@ -740,13 +740,7 @@ function renderStats(){
         <p>Au prochain niveau, touche le bouton ci-dessous et recopie les stats du jeu. Taper une valeur dans une case la corrige sans toucher aux points.</p>`}
     </div>
     ${n?`<button class="btn main" id="apply">Placer comme conseillé</button>`:`<button class="btn main" id="lvlup">J'ai gagné un niveau (${Math.min(99,d.lvl+1)})</button>`}
-  </div>
-  <details class="card fold" data-fold="eq" ${foldOpen("eq",false)?"open":""}><summary><h3 class="ch">Bonus de l'équipement${hasEq?" · "+eq.map((x,i)=>x?SHORT[i]+" "+(x>0?"+":"")+x:null).filter(Boolean).join(", "):""}</h3></summary>
-    <p class="hint" style="margin:0 0 6px">Les stats du jeu incluent les bonus des armes et armures. Indique-les ici (la somme de tout ce que ${h.name} porte) : l'appli les retire pour ses conseils et pour apprendre la vraie hausse par niveau.</p>
-    ${STATS.map((st,i)=>`<div class="st"><div class="lb">${st}</div><div></div><div class="stepper"><button data-e="${i}" data-d="-1" aria-label="Moins bonus ${st}">−</button><input inputmode="numeric" data-ef="${i}" aria-label="Bonus ${st}" value="${eq[i]}"><button data-e="${i}" data-d="1" aria-label="Plus bonus ${st}">+</button></div></div>`).join("")}
-    <button class="btn ghost" id="regrow">Oublier la hausse apprise pour ${h.name}</button>
-    <p class="hint" id="regrowMsg">À faire si des niveaux ont été saisis avec un changement d'équipement : l'appli repart de son estimation de départ.</p>
-  </details>`;
+  </div>`;
 }
 /* Hausse naturelle par niveau (stats du niveau 1 au niveau 99, hors points placés).
    Berethor, Idrial, Hadhod : d'après les fiches du wiki du jeu. Autres : estimation moyenne. */
@@ -936,7 +930,6 @@ $("#p-stats").addEventListener("click",e=>{
   const h=H(), d=heroData(h);
   if(b.dataset.go){S.hero=b.dataset.go;curTree=0;save();renderTeam();return;}
   if(b.dataset.e!==undefined){const eq=eqOf(d);eq[+b.dataset.e]=Math.max(-99,Math.min(99,eq[+b.dataset.e]+(+b.dataset.d)));save();renderStats();return;}
-  if(b.id==="regrow"){if(S.grow)delete S.grow[h.id];save();renderStats();setTimeout(()=>{const m=$("#regrowMsg");if(m)m.textContent="C'est fait : l'appli réapprendra à partir des prochains niveaux.";},0);return;}
   if(b.dataset.stale){staleAction(b.dataset.stale);return;}
   if(b.dataset.b){S.build[h.id]=b.dataset.b;}
   else if(b.id==="apply"){const add=recommend(d.v,h.builds[S.build[h.id]],d.pts,rateOf(h.id));d.v=d.v.map((x,i)=>x+add[i]);d.placed=d.placed.map((x,i)=>x+add[i]);d.pts=0;d.touched=1;}
@@ -1042,7 +1035,7 @@ $("#legend").innerHTML=`<p style="margin:0 0 6px"><span class="tag t-top" style=
 <p style="margin:0 0 6px">Les noms marqués <b>≈</b> sont traduits de la version anglaise : le nom exact peut différer dans ton jeu. Le nom anglais est indiqué en petit.</p>
 <p style="margin:0 0 8px">Points gagnés à chaque niveau : <select class="sel" id="ppl" style="min-height:38px;width:auto">${[1,2,3,4,5].map(n=>`<option ${n===S.ppl?"selected":""}>${n}</option>`).join("")}</select></p>
 <p style="margin:0 0 8px;color:var(--mute)">Stats et savoirs cochés restent sur cet appareil.</p>
-<button class="chip" id="reset">Tout effacer</button>`;
+<button class="chip" id="regrowAll">Oublier la hausse apprise</button> <button class="chip" id="reset">Tout effacer</button>`;
 $("#tips").insertAdjacentHTML("afterend",`<div class="card ui" id="backup" style="font-size:14px"><h3 class="ch">Sauvegarde de tes données</h3>
 <p style="margin:0">Copie ce code et garde-le (dans tes notes par exemple). Il permet de tout restaurer sur un autre téléphone.</p>
 <div class="row-btn"><button class="chip" id="bkCopy">Copier mon code</button><button class="chip" id="bkShowRestore">Restaurer un code</button></div>
@@ -1123,7 +1116,7 @@ $("#cloud").addEventListener("click",async e=>{
 window.addEventListener("online",()=>{if(CL.pending) pushCloud();});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&CL.pending) pushCloud(true);});
 $("#legend").addEventListener("change",e=>{if(e.target.id==="ppl"){S.ppl=+e.target.value;save();renderStats();}});
-$("#legend").addEventListener("click",e=>{if(e.target.id==="reset"){S.done={};S.stats={};save();renderTeam();e.target.textContent="Effacé";}});
+$("#legend").addEventListener("click",e=>{if(e.target.id==="regrowAll"){S.grow={};save();e.target.textContent="Hausse oubliée";return;}if(e.target.id==="reset"){S.done={};S.stats={};save();renderTeam();e.target.textContent="Effacé";}});
 
 /* ================= Navigation ================= */
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -1153,6 +1146,7 @@ if(S.ver===6){
   for(const id in (S.grow||{})){const g=S.grow[id]; if(!Array.isArray(g.n)) g.n=[0,0,0,0,0].map(()=>g.n||0);}
   S.ver=7; save();
 }
+if(S.ver===7){ for(const id in S.stats){ delete S.stats[id].eq; delete S.stats[id].eqPrev; } S.ver=8; save(); }
 renderTeam();showPane();renderFoes();fillGsel();$("#gsel").value=String(S.chap);renderGear();
 /* Lien de configuration : #cfg=<base64 de {"u":adresse,"k":clé}> */
 if(location.hash.startsWith("#cfg=")){
