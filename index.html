@@ -711,9 +711,10 @@ function recommend(v,w,n,r){
 }
 function renderStats(){
   const h=H(), d=heroData(h), w=h.builds[S.build[h.id]], W=w.reduce((a,b)=>a+b,0);
-  const T=d.v.reduce((a,b)=>a+b,0)||1, n=Math.max(0,Math.min(200,d.pts|0));
-  const add=recommend(d.v,w,n||d.lastGain||S.ppl,rateOf(h.id));
-  const maxShare=Math.max(...w.map(x=>x/W),...d.v.map(x=>x/T))*1.15;
+  const B=baseOf(d), eq=eqOf(d), hasEq=eq.some(x=>x);
+  const T=B.reduce((a,b)=>a+b,0)||1, n=Math.max(0,Math.min(200,d.pts|0));
+  const add=recommend(B,w,n||d.lastGain||S.ppl,rateOf(h.id));
+  const maxShare=Math.max(...w.map(x=>x/W),...B.map(x=>x/T))*1.15;
   const parts=add.map((a,i)=>a?`+${a} ${STATS[i]}`:null).filter(Boolean);
   const builds=Object.keys(h.builds);
   const posed=d.placed.reduce((a,b)=>a+b,0);
@@ -726,12 +727,12 @@ function renderStats(){
     </div>
     <div style="margin-top:4px">${STATS.map((s,i)=>`
       <div class="st ${n&&add[i]?'hl':''}">
-        <div class="lb">${s}${(()=>{const bd=(n&&add[i]?`<em class="adv">conseil +${add[i]}</em>`:'')+(d.auto&&d.auto[i]?`<em class="auto">jeu +${d.auto[i]}</em>`:'')+(d.placed[i]?`<em class="done">posé +${d.placed[i]}</em>`:'');return bd?`<span class="bdg">${bd}</span>`:`<small>${WHY[i]}</small>`})()}</div>
-        <div class="bar"><i style="width:${(d.v[i]/T/maxShare*100).toFixed(1)}%"></i><b style="left:${(w[i]/W/maxShare*100).toFixed(1)}%"></b></div>
+        <div class="lb">${s}${eq[i]?`<span class="tr"> (équip. ${eq[i]>0?"+":""}${eq[i]})</span>`:''}${(()=>{const bd=(n&&add[i]?`<em class="adv">conseil +${add[i]}</em>`:'')+(d.auto&&d.auto[i]?`<em class="auto">jeu +${d.auto[i]}</em>`:'')+(d.placed[i]?`<em class="done">posé +${d.placed[i]}</em>`:'');return bd?`<span class="bdg">${bd}</span>`:`<small>${WHY[i]}</small>`})()}</div>
+        <div class="bar"><i style="width:${(B[i]/T/maxShare*100).toFixed(1)}%"></i><b style="left:${(w[i]/W/maxShare*100).toFixed(1)}%"></b></div>
         <div class="stepper"><button data-s="v${i}" data-d="-1" aria-label="Moins ${s}">−</button><input inputmode="numeric" data-f="v${i}" aria-label="${s}" value="${d.v[i]}"><button data-s="v${i}" data-d="1" aria-label="Plus ${s}">+</button></div>
       </div>`).join("")}
     </div>
-    <div class="legendline"><b></b>part visée, voie ${esc(S.build[h.id])}</div>
+    <div class="legendline"><b></b>part visée, voie ${esc(S.build[h.id])}${hasEq?" · calcul sans l'équipement":""}</div>
     <div class="verdict ${n?'':'calm'}" aria-live="polite">
       ${n?`<div class="k">${pts(n)} à placer. Conseil :</div><div class="big">${parts.join(" · ")}</div>
         <p>Le conseil tient compte de ce que le jeu ajoutera tout seul sur les 10 prochains niveaux. Touche + sur une stat pour poser un point, − pour l'annuler.</p>`
@@ -739,7 +740,13 @@ function renderStats(){
         <p>Au prochain niveau, touche le bouton ci-dessous et recopie les stats du jeu. Taper une valeur dans une case la corrige sans toucher aux points.</p>`}
     </div>
     ${n?`<button class="btn main" id="apply">Placer comme conseillé</button>`:`<button class="btn main" id="lvlup">J'ai gagné un niveau (${Math.min(99,d.lvl+1)})</button>`}
-  </div>`;
+  </div>
+  <details class="card fold" data-fold="eq" ${foldOpen("eq",false)?"open":""}><summary><h3 class="ch">Bonus de l'équipement${hasEq?" · "+eq.map((x,i)=>x?SHORT[i]+" "+(x>0?"+":"")+x:null).filter(Boolean).join(", "):""}</h3></summary>
+    <p class="hint" style="margin:0 0 6px">Les stats du jeu incluent les bonus des armes et armures. Indique-les ici (la somme de tout ce que ${h.name} porte) : l'appli les retire pour ses conseils et pour apprendre la vraie hausse par niveau.</p>
+    ${STATS.map((st,i)=>`<div class="st"><div class="lb">${st}</div><div></div><div class="stepper"><button data-e="${i}" data-d="-1" aria-label="Moins bonus ${st}">−</button><input inputmode="numeric" data-ef="${i}" aria-label="Bonus ${st}" value="${eq[i]}"><button data-e="${i}" data-d="1" aria-label="Plus bonus ${st}">+</button></div></div>`).join("")}
+    <button class="btn ghost" id="regrow">Oublier la hausse apprise pour ${h.name}</button>
+    <p class="hint" id="regrowMsg">À faire si des niveaux ont été saisis avec un changement d'équipement : l'appli repart de son estimation de départ.</p>
+  </details>`;
 }
 /* Hausse naturelle par niveau (stats du niveau 1 au niveau 99, hors points placés).
    Berethor, Idrial, Hadhod : d'après les fiches du wiki du jeu. Autres : estimation moyenne. */
@@ -748,9 +755,13 @@ const GROW_DEF=[.7,.7,.7,.7,.7];
 /* Hausse par niveau : moyenne entre l'estimation de départ et les hausses réellement observées */
 function rateOf(id){
   const prior=GROW[id]||GROW_DEF, g=(S.grow||{})[id];
-  if(!g||!g.n) return prior;
-  return prior.map((p,i)=>(p+g.sum[i])/(1+g.n));
+  if(!g) return prior;
+  const n=Array.isArray(g.n)?g.n:[0,0,0,0,0].map(()=>g.n||0);
+  return prior.map((p,i)=>(p+g.sum[i])/(1+n[i]));
 }
+/* Bonus de l'équipement : les stats affichées par le jeu l'incluent */
+const eqOf=d=>d.eq||(d.eq=[0,0,0,0,0]);
+const baseOf=d=>d.v.map((x,i)=>Math.max(0,x-eqOf(d)[i]));
 function levelDown(d){
   if(d.lvl<=1) return;
   if(d.auto) d.v=d.v.map((x,i)=>Math.max(0,x-d.auto[i]-d.placed[i]));
@@ -761,7 +772,7 @@ let lvTmp=null;
 function openLevelUp(){
   const h=H(), d=heroData(h); if(d.lvl>=99) return;
   const r=rateOf(h.id), est=d.v.map((x,i)=>x+Math.round(r[i]));
-  lvTmp={v:est.slice(), gain:d.lastGain||S.ppl};
+  lvTmp={v:est.slice(), gain:d.lastGain||S.ppl, eqChg:false};
   $("#lvTitle").textContent=`${h.name} passe niveau ${d.lvl+1}`;
   drawLv();
   $("#lvSheet").classList.add("open"); $("#lvBg").classList.add("open"); $("#lvSheet").setAttribute("aria-hidden","false");
@@ -772,14 +783,21 @@ function drawLv(){
     <div class="stepper"><button data-l="${i}" data-d="-1" aria-label="Moins ${s}">−</button><input inputmode="numeric" data-lf="${i}" aria-label="${s}" value="${lvTmp.v[i]}"><button data-l="${i}" data-d="1" aria-label="Plus ${s}">+</button></div></div>`).join("")
    +(()=>{const h=H(), ip=h.trees.map(t=>[t[0],progOf(h.id,t[0])]).filter(x=>x[1]&&x[1].sk);
       return ip.length?`<div class="lvsk"><div class="d" style="font-weight:700;color:var(--ink)">Un savoir débloqué à ce niveau ?</div><div class="chips">${ip.map(([tn,p])=>`<button class="chip ${lvTmp.learn&&lvTmp.learn.includes(p.sk)?'on':''}" data-lk="${esc(p.sk)}">${esc(p.sk)}</button>`).join("")}</div></div>`:""})()
+   +`<label class="mini" style="border:0;margin-top:6px"><input type="checkbox" id="lvEq" ${lvTmp.eqChg?'checked':''}><span>J'ai changé d'arme ou d'armure depuis le dernier niveau <span class="d">(cette hausse ne sera pas apprise ; pense à mettre à jour le bonus d'équipement)</span></span></label>`
    +`<div class="st"><div class="lb">Points gagnés<small>à placer ensuite</small></div><div></div><div class="stepper due"><button data-l="g" data-d="-1" aria-label="Moins">−</button><input inputmode="numeric" data-lf="g" aria-label="Points gagnés" value="${lvTmp.gain}"><button data-l="g" data-d="1" aria-label="Plus">+</button></div></div>`;
 }
 function closeLv(){ $("#lvSheet").classList.remove("open"); $("#lvBg").classList.remove("open"); $("#lvSheet").setAttribute("aria-hidden","true"); lvTmp=null; }
 function confirmLv(){
   const h=H(), d=heroData(h); if(!lvTmp) return;
-  const obs=lvTmp.v.map((x,i)=>Math.max(0,x-d.v[i]));
-  S.grow=S.grow||{}; const g=S.grow[h.id]=S.grow[h.id]||{sum:[0,0,0,0,0],n:0};
-  g.sum=g.sum.map((x,i)=>x+obs[i]); g.n++;
+  /* Hausse réelle = écart affiché, moins le changement de bonus d'équipement saisi depuis le dernier niveau */
+  const eq=eqOf(d), prev=d.eqPrev||eq.slice();
+  const raw=lvTmp.v.map((x,i)=>x-d.v[i]-(eq[i]-prev[i]));
+  const obs=raw.map(x=>Math.max(0,x));
+  S.grow=S.grow||{}; const g=S.grow[h.id]=S.grow[h.id]||{sum:[0,0,0,0,0],n:[0,0,0,0,0]};
+  if(!Array.isArray(g.n)) g.n=[0,0,0,0,0].map(()=>g.n||0);
+  /* On n'apprend pas si l'équipement a changé, ni une valeur aberrante (baisse ou saut de plus de 4) */
+  if(!lvTmp.eqChg) raw.forEach((x,i)=>{ if(x>=0&&x<=4){ g.sum[i]+=x; g.n[i]++; } });
+  d.eqPrev=eq.slice();
   d.v=lvTmp.v.slice(); d.auto=obs; d.lvl++; d.pts+=lvTmp.gain; d.lastGain=lvTmp.gain;
   d.placed=[0,0,0,0,0]; d.touched=1; d.lvlUpAt=d.lvl;
   (lvTmp.learn||[]).forEach(n=>markLearned(h.id,n));
@@ -794,7 +812,7 @@ $("#lvSheet").addEventListener("click",e=>{
   if(k==="g") lvTmp.gain=Math.max(0,Math.min(20,lvTmp.gain+dd)); else lvTmp.v[+k]=Math.max(0,Math.min(999,lvTmp.v[+k]+dd));
   drawLv();
 });
-$("#lvSheet").addEventListener("change",e=>{const k=e.target.dataset.lf; if(k===undefined||!lvTmp) return;
+$("#lvSheet").addEventListener("change",e=>{if(e.target.id==="lvEq"&&lvTmp){lvTmp.eqChg=e.target.checked;return;} const k=e.target.dataset.lf; if(k===undefined||!lvTmp) return;
   const v=Math.max(0,Math.min(999,parseInt(e.target.value,10)||0)); if(k==="g") lvTmp.gain=Math.min(20,v); else lvTmp.v[+k]=v; setTimeout(drawLv,0);});
 $("#lvSheet").addEventListener("focusin",e=>{if(e.target.dataset.lf!==undefined)e.target.select();});
 $("#lvBg").addEventListener("click",closeLv);
@@ -917,6 +935,8 @@ $("#p-stats").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b)return;
   const h=H(), d=heroData(h);
   if(b.dataset.go){S.hero=b.dataset.go;curTree=0;save();renderTeam();return;}
+  if(b.dataset.e!==undefined){const eq=eqOf(d);eq[+b.dataset.e]=Math.max(-99,Math.min(99,eq[+b.dataset.e]+(+b.dataset.d)));save();renderStats();return;}
+  if(b.id==="regrow"){if(S.grow)delete S.grow[h.id];save();renderStats();setTimeout(()=>{const m=$("#regrowMsg");if(m)m.textContent="C'est fait : l'appli réapprendra à partir des prochains niveaux.";},0);return;}
   if(b.dataset.stale){staleAction(b.dataset.stale);return;}
   if(b.dataset.b){S.build[h.id]=b.dataset.b;}
   else if(b.id==="apply"){const add=recommend(d.v,h.builds[S.build[h.id]],d.pts,rateOf(h.id));d.v=d.v.map((x,i)=>x+add[i]);d.placed=d.placed.map((x,i)=>x+add[i]);d.pts=0;d.touched=1;}
@@ -935,13 +955,16 @@ $("#p-stats").addEventListener("click",e=>{
 /* Apprentissage : après un passage de niveau, une valeur corrigée à la main révèle la vraie hausse du jeu */
 function learn(i,delta){
   const d=S.stats[S.hero]; if(!delta||!d.auto||!d.lvlUpAt||d.lvlUpAt!==d.lvl) return;
-  const g=(S.grow||{})[S.hero]; if(!g) return;
+  const g=(S.grow||{})[S.hero]; if(!g||!g.n) return;
   const nv=Math.max(0,d.auto[i]+delta); g.sum[i]+=nv-d.auto[i]; d.auto[i]=nv;
 }
-$("#p-stats").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;const d=heroData(H()),v=clampV(f,parseInt(e.target.value,10)||0);d.touched=1;
+$("#p-stats").addEventListener("change",e=>{
+  if(e.target.dataset.ef!==undefined){const d=heroData(H());eqOf(d)[+e.target.dataset.ef]=Math.max(-99,Math.min(99,parseInt(e.target.value,10)||0));save();setTimeout(renderStats,0);return;}
+  const f=e.target.dataset.f;if(!f)return;const d=heroData(H()),v=clampV(f,parseInt(e.target.value,10)||0);d.touched=1;
   if(f==="lvl")d.lvl=v; else if(f==="pts")d.pts=v; else { const i=+f.slice(1); learn(i,v-d.v[i]); d.v[i]=v; }
   save(); setTimeout(renderStats,0);});
-$("#p-stats").addEventListener("focusin",e=>{if(e.target.dataset.f)e.target.select();});
+$("#p-stats").addEventListener("focusin",e=>{if(e.target.dataset.f||e.target.dataset.ef!==undefined)e.target.select();});
+$("#p-stats").addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.fold; if(!k) return; S.fold=S.fold||{}; S.fold[k]=e.target.open; try{localStorage.setItem("ta2",JSON.stringify(S));}catch(err){}},true);
 $("#p-ordre").addEventListener("click",e=>{
   const bo=e.target.closest("[data-boss]"); if(bo){goBoss(+bo.dataset.boss);return;}
   const st=e.target.closest("[data-stale]"); if(st){staleAction(st.dataset.stale);return;}
@@ -1125,6 +1148,10 @@ if(S.ver===4){
 if(S.ver===5){
   for(const id in S.stats){const d=S.stats[id]; delete d.acc; if(d.touched&&d.skillChk==null) d.skillChk=(id==="ber"?10:9);}
   S.ver=6; save();
+}
+if(S.ver===6){
+  for(const id in (S.grow||{})){const g=S.grow[id]; if(!Array.isArray(g.n)) g.n=[0,0,0,0,0].map(()=>g.n||0);}
+  S.ver=7; save();
 }
 renderTeam();showPane();renderFoes();fillGsel();$("#gsel").value=String(S.chap);renderGear();
 /* Lien de configuration : #cfg=<base64 de {"u":adresse,"k":clé}> */
